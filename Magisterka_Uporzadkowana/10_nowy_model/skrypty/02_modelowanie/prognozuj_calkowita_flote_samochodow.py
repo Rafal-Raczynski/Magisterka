@@ -10,7 +10,6 @@ KATALOG_PROJEKTU = Path(__file__).resolve().parents[2]
 KATALOG_DANYCH = KATALOG_PROJEKTU / "dane_przetworzone"
 PLIK_SAMOCHODY = KATALOG_DANYCH / "tabele_panelowe" / "tabela_samochody_panel.csv"
 PLIK_GUS = KATALOG_PROJEKTU / "dane_surowe" / "rejestracje_i_flota" / "TRAN_1733_CTAB_20260913121634.csv"
-PLIK_WYNIKI_EV = KATALOG_PROJEKTU / "wyniki" / "wyniki_modelu" / "prognoza_liczby_ev_we_flocie_2026_2040.csv"
 KATALOG_WYNIKOW = KATALOG_PROJEKTU / "wyniki" / "wyniki_modelu"
 PLIK_WYNIKOWY = KATALOG_WYNIKOW / "prognoza_calkowitej_flota_samochodow_2025_2040.csv"
 PLIK_WYKRESU = KATALOG_PROJEKTU / "wyniki" / "wykresy" / "prognoza_calkowitej_flota_samochodow_2025_2040.png"
@@ -40,12 +39,14 @@ def main() -> None:
         polska["rok"], polska["szacowana_liczba_wszystkich_nowych_rejestracji"], 1
     )
     lata = np.arange(2025, 2041)
-    nowe_rejestracje = np.maximum(np.polyval(wspolczynniki, lata), 0)
     flota_2024 = float(historia_gus.loc[historia_gus["rok"] == 2024, "szacowana_calkowita_flota_samochodow_osobowych"].iloc[0])
+    nowe_rejestracje = np.maximum(np.polyval(wspolczynniki, lata), 0)
     wynik = pd.DataFrame(
         {
             "rok": np.r_[2024, lata],
-            "szacowana_calkowita_flota_samochodow_osobowych": np.r_[flota_2024, flota_2024 + np.cumsum(nowe_rejestracje)],
+            "szacowana_calkowita_flota_samochodow_osobowych": np.r_[
+                flota_2024, flota_2024 + np.cumsum(nowe_rejestracje)
+            ],
             "szacowane_wszystkie_nowe_rejestracje": np.r_[np.nan, nowe_rejestracje],
             "metoda": "skumulowana_bez_wycofan",
         }

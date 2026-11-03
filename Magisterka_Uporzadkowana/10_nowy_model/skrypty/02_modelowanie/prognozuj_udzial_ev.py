@@ -13,6 +13,7 @@ KATALOG_WYNIKOW = KATALOG_PROJEKTU / "wyniki" / "wyniki_modelu"
 PLIK_HISTORII = KATALOG_WYNIKOW / "wyniki_modelu_ev_historyczne.csv"
 PLIK_PROGNOZY = KATALOG_WYNIKOW / "prognoza_udzialu_ev_2026_2040.csv"
 PLIK_PARAMETROW = KATALOG_WYNIKOW / "parametry_modelu_ev.csv"
+PLIK_STATYSTYKI = KATALOG_WYNIKOW / "statystyki_modelu_ev.csv"
 
 
 def logit(udzial: pd.Series) -> pd.Series:
@@ -39,7 +40,6 @@ def przygotuj_dane_historyczne() -> pd.DataFrame:
         "udzial_ev_procent",
         "pkb",
         "relacja_kosztu",
-        "polityka_ue_etap",
     ]
     dane = dane.dropna(subset=wymagane).copy()
     dane["udzial_ev"] = dane["udzial_ev_procent"] / 100
@@ -48,7 +48,7 @@ def przygotuj_dane_historyczne() -> pd.DataFrame:
 
 
 def macierz_modelu(dane: pd.DataFrame, panstwa: list[str], lata: list[int]) -> pd.DataFrame:
-    zmienne = dane[["pkb", "relacja_kosztu", "polityka_ue_etap"]].copy()
+    zmienne = dane[["pkb", "relacja_kosztu"]].copy()
     efekty_panstw = pd.get_dummies(dane["panstwo"], prefix="panstwo", dtype=float)
     efekty_panstw = efekty_panstw.reindex(columns=[f"panstwo_{x}" for x in panstwa[1:]], fill_value=0)
     zmienne = pd.concat([zmienne, efekty_panstw], axis=1)
@@ -75,11 +75,25 @@ def main() -> None:
 
     parametry = pd.DataFrame({"parametr": model.params.index, "wartosc": model.params.values})
     parametry.to_csv(PLIK_PARAMETROW, index=False, encoding="utf-8-sig")
+    przedzialy = model.conf_int()
+    statystyki = pd.DataFrame(
+        {
+            "parametr": model.params.index,
+            "wspolczynnik": model.params.values,
+            "blad_standardowy": model.bse.values,
+            "statystyka_z": model.tvalues.values,
+            "p_value": model.pvalues.values,
+            "przedzial_ufnosci_95_lewy": przedzialy[0].values,
+            "przedzial_ufnosci_95_prawy": przedzialy[1].values,
+        }
+    )
+    statystyki.to_csv(PLIK_STATYSTYKI, index=False, encoding="utf-8-sig")
     print(f"R2: {model.rsquared:.4f}")
     print(f"Obserwacje estymacyjne: {len(dane)}")
     print(f"Państwa estymacyjne: {len(panstwa)}")
     print(f"Zapisano historię: {PLIK_HISTORII}")
     print(f"Zapisano parametry: {PLIK_PARAMETROW}")
+    print(f"Zapisano statystyki: {PLIK_STATYSTYKI}")
 
     scenariusz = pd.read_csv(PLIK_SCENARIUSZA)
     if scenariusz.empty:

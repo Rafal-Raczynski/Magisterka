@@ -33,7 +33,6 @@ def macierz_modelu(dane: pd.DataFrame, panstwa: list[str]) -> pd.DataFrame:
             "pkb_per_capita_pps",
             "relacja_kosztu_ev_do_benzyny",
             "log_punkty_ladowania_na_100_tys_mieszkancow",
-            "polityka_ue_etap",
         ]
     ].copy()
     zmienne = zmienne.rename(
@@ -59,7 +58,6 @@ def main() -> None:
         "pkb_per_capita_pps",
         "relacja_kosztu_ev_do_benzyny",
         "punkty_ladowania_na_100_tys_mieszkancow",
-        "polityka_ue_etap",
     ]
     dane = dane.dropna(subset=wymagane).copy()
     dane["udzial_ev"] = dane["procent_ev_w_nowych_rejestracjach"] / 100
@@ -89,7 +87,7 @@ def main() -> None:
             "parametr": model.params.index,
             "wspolczynnik": model.params.values,
             "blad_standardowy": model.bse.values,
-            "statystyka_t": model.tvalues.values,
+            "statystyka_z": model.tvalues.values,
             "p_value": model.pvalues.values,
             "przedzial_ufnosci_95_lewy": przedzialy[0].values,
             "przedzial_ufnosci_95_prawy": przedzialy[1].values,

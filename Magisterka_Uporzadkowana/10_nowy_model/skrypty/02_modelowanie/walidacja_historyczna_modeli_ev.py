@@ -11,6 +11,12 @@ PLIK_PANELU = (
     KATALOG_PROJEKTU
     / "dane_przetworzone"
     / "panele_analityczne"
+    / "panel_analityczny_podstawowy.csv"
+)
+PLIK_PANELU_ROZSZERZONY = (
+    KATALOG_PROJEKTU
+    / "dane_przetworzone"
+    / "panele_analityczne"
     / "panel_analityczny_rozszerzony.csv"
 )
 PLIK_WYNIKOWY = (
@@ -29,9 +35,11 @@ def logit(udzial: pd.Series) -> pd.Series:
 def przygotuj(dane: pd.DataFrame, kolumny: list[str]) -> pd.DataFrame:
     dane = dane.dropna(subset=kolumny).copy()
     dane["logit_ev"] = logit(dane["procent_ev_w_nowych_rejestracjach"] / 100)
-    dane["log_ladowarki"] = np.log1p(
-        dane["punkty_ladowania_na_100_tys_mieszkancow"].clip(lower=0)
-    )
+    # Dodaj log_ladowarki tylko jeśli kolumna istnieje
+    if "punkty_ladowania_na_100_tys_mieszkancow" in dane.columns:
+        dane["log_ladowarki"] = np.log1p(
+            dane["punkty_ladowania_na_100_tys_mieszkancow"].clip(lower=0)
+        )
     return dane
 
 
@@ -60,48 +68,87 @@ def ocen(model, x_test: pd.DataFrame, test: pd.DataFrame, nazwa: str) -> dict:
 
 
 def main() -> None:
-    panel = pd.read_csv(PLIK_PANELU)
-    panel = panel[panel["rok"].between(2020, 2025)].copy()
-    wyniki = []
-    for nazwa, cechy, kolumny in [
-        (
-            "bazowy",
-            ["pkb", "relacja"],
-            ["panstwo", "rok", "procent_ev_w_nowych_rejestracjach", "pkb", "relacja"],
-        ),
-        (
-            "z_ladowarkami",
-            ["pkb", "relacja", "log_ladowarki"],
-            [
-                "panstwo",
-                "rok",
-                "procent_ev_w_nowych_rejestracjach",
-                "pkb",
-                "relacja",
-                "punkty_ladowania_na_100_tys_mieszkancow",
-            ],
-        ),
-    ]:
-        dane = panel.rename(
-            columns={
-                "pkb_per_capita_pps": "pkb",
-                "relacja_kosztu_ev_do_benzyny": "relacja",
-            }
-        )
-        dane = przygotuj(dane, kolumny)
-        train = dane[dane["rok"] <= 2023].copy()
-        test = dane[dane["rok"] >= 2024].copy()
-        panstwa = sorted(train["panstwo"].unique())
-        x_train = macierz(train, panstwa, cechy)
-        x_test = macierz(test, panstwa, cechy).reindex(columns=x_train.columns, fill_value=0)
-        model = sm.OLS(train["logit_ev"], x_train).fit()
-        wyniki.append(ocen(model, x_test, test, nazwa))
-
-    wynik = pd.DataFrame(wyniki)
+    panel_podstawowy = pd.read_csv(PLIK_PANELU)
+    panel_rozszerzony = pd.read_csv(PLIK_PANELU_ROZSZERZONY)
+    
+    wyniki_metryki = []
+    
+    # Model bazowy: 2020-2025 (trening 2020-2023)
+    panel_bazowy = panel_podstawowy[panel_podstawowy["rok"].between(2020, 2025)].copy()
+    dane = panel_bazowy.rename(
+        columns={
+            "pkb_per_capita_pps": "pkb",
+            "relacja_kosztu_ev_do_benzyny": "relacja",
+        }
+    )
+    kolumny = ["panstwo", "rok", "procent_ev_w_nowych_rejestracjach", "pkb", "relacja"]
+    dane = przygotuj(dane, kolumny)
+    train_bazowy = dane[dane["rok"] <= 2023].copy()
+    test_bazowy = dane[dane["rok"] >= 2024].copy()
+    panstwa = sorted(train_bazowy["panstwo"].unique())
+    cechy = ["pkb", "relacja"]
+    x_train_bazowy = macierz(train_bazowy, panstwa, cechy)
+    x_test_bazowy = macierz(test_bazowy, panstwa, cechy).reindex(columns=x_train_bazowy.columns, fill_value=0)
+    model_bazowy = sm.OLS(train_bazowy["logit_ev"], x_train_bazowy).fit()
+    wyniki_metryki.append(ocen(model_bazowy, x_test_bazowy, test_bazowy, "bazowy"))
+    
+    # Model z ładowarkami: 2020-2025 (trening 2020-2023)
+    panel_rozszerzony_filtered = panel_rozszerzony[panel_rozszerzony["rok"].between(2020, 2025)].copy()
+    dane = panel_rozszerzony_filtered.rename(
+        columns={
+            "pkb_per_capita_pps": "pkb",
+            "relacja_kosztu_ev_do_benzyny": "relacja",
+        }
+    )
+    kolumny = [
+        "panstwo",
+        "rok",
+        "procent_ev_w_nowych_rejestracjach",
+        "pkb",
+        "relacja",
+        "punkty_ladowania_na_100_tys_mieszkancow",
+    ]
+    dane = przygotuj(dane, kolumny)
+    train_rozszerzony = dane[dane["rok"] <= 2023].copy()
+    test_rozszerzony = dane[dane["rok"] >= 2024].copy()
+    panstwa = sorted(train_rozszerzony["panstwo"].unique())
+    cechy = ["pkb", "relacja", "log_ladowarki"]
+    x_train_rozszerzony = macierz(train_rozszerzony, panstwa, cechy)
+    x_test_rozszerzony = macierz(test_rozszerzony, panstwa, cechy).reindex(columns=x_train_rozszerzony.columns, fill_value=0)
+    model_rozszerzony = sm.OLS(train_rozszerzony["logit_ev"], x_train_rozszerzony).fit()
+    wyniki_metryki.append(ocen(model_rozszerzony, x_test_rozszerzony, test_rozszerzony, "z_ladowarkami"))
+    
+    # F-test dla log_ladowarki (tylko na wspólnych obserwacjach)
+    # Użyj podzbioru bazowego który ma dane o ładowarkach
+    train_wspolny = train_rozszerzony.copy()
+    panstwa_wspolne = sorted(train_wspolny["panstwo"].unique())
+    
+    x_train_bazowy_wspolny = macierz(train_wspolny, panstwa_wspolne, ["pkb", "relacja"])
+    x_train_rozszerzony_wspolny = macierz(train_wspolny, panstwa_wspolne, ["pkb", "relacja", "log_ladowarki"])
+    
+    model_bazowy_wspolny = sm.OLS(train_wspolny["logit_ev"], x_train_bazowy_wspolny).fit()
+    model_rozszerzony_wspolny = sm.OLS(train_wspolny["logit_ev"], x_train_rozszerzony_wspolny).fit()
+    
+    # F-test Wald'a dla log_ladowarki
+    f_test_result = model_rozszerzony_wspolny.f_test("log_ladowarki = 0")
+    f_stat = f_test_result.statistic
+    f_pvalue = f_test_result.pvalue
+    
+    # Wyniki główne
+    wynik = pd.DataFrame(wyniki_metryki)
     PLIK_WYNIKOWY.parent.mkdir(parents=True, exist_ok=True)
     wynik.to_csv(PLIK_WYNIKOWY, index=False, encoding="utf-8-sig")
     print(wynik.to_string(index=False))
-    print(f"Zapisano: {PLIK_WYNIKOWY}")
+    print(f"\n{'='*60}")
+    print(f"F-test dla log(Ładowarki):")
+    print(f"F-statistic: {f_stat:.4f}")
+    print(f"p-value: {f_pvalue:.6f}")
+    print(f"{'='*60}")
+    print(f"\nAIC / BIC porównanie (na wspólnych danych treningowych):")
+    print(f"Model bazowy:      AIC = {model_bazowy_wspolny.aic:.2f}, BIC = {model_bazowy_wspolny.bic:.2f}")
+    print(f"Model rozszerzony: AIC = {model_rozszerzony_wspolny.aic:.2f}, BIC = {model_rozszerzony_wspolny.bic:.2f}")
+    print(f"Różnica AIC: {model_bazowy_wspolny.aic - model_rozszerzony_wspolny.aic:.2f} (niższe = lepsze)")
+    print(f"\nZapisano: {PLIK_WYNIKOWY}")
 
 
 if __name__ == "__main__":
