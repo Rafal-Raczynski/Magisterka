@@ -12,8 +12,9 @@ PLIK_PANELU = (
     / "panele_analityczne"
     / "panel_analityczny_podstawowy.csv"
 )
-KATALOG_WYNIKOW = KATALOG_PROJEKTU / "wyniki" / "wyniki_modelu"
-KATALOG_WYKRESOW = KATALOG_PROJEKTU / "wyniki" / "wykresy"
+KATALOG_ARCHIWUM = KATALOG_PROJEKTU / "wyniki" / "archiwum" / "starsze_scenariusze"
+KATALOG_WYNIKOW = KATALOG_ARCHIWUM / "wyniki_modelu"
+KATALOG_WYKRESOW = KATALOG_ARCHIWUM / "wykresy"
 PLIK_WYNIKOWY = (
     KATALOG_WYNIKOW
     / "prognoza_pkb_polska_trend_zakotwiczony_2026_2040.csv"

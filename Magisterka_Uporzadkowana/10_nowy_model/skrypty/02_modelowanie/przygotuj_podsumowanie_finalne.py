@@ -5,9 +5,10 @@ import pandas as pd
 
 KATALOG_PROJEKTU = Path(__file__).resolve().parents[2]
 KATALOG_DANYCH = KATALOG_PROJEKTU / "dane_przetworzone"
-PLIK_SCENARIUSZY = KATALOG_PROJEKTU / "wyniki" / "wyniki_modelu" / "prognoza_scenariusze_impuls_ue_ev_2026_2040.csv"
+KATALOG_ARCHIWUM = KATALOG_PROJEKTU / "wyniki" / "archiwum" / "starsze_scenariusze"
+PLIK_SCENARIUSZY = KATALOG_ARCHIWUM / "wyniki_modelu" / "prognoza_scenariusze_impuls_ue_ev_2026_2040.csv"
 PLIK_PANELU = KATALOG_DANYCH / "panele_analityczne" / "panel_analityczny_rozszerzony.csv"
-PLIK_WYNIKOWY = KATALOG_PROJEKTU / "wyniki" / "wyniki_modelu" / "podsumowanie_finalne_prognozy_ev.csv"
+PLIK_WYNIKOWY = KATALOG_ARCHIWUM / "wyniki_modelu" / "podsumowanie_finalne_prognozy_ev.csv"
 
 
 def main() -> None:

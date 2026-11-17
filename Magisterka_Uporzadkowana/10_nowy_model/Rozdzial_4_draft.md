@@ -7,7 +7,7 @@ Niniejszy rozdział opisuje panelowy model prognostyczny udziału samochodów el
 
 Wariant scenariuszowy wykorzystuje PKB per capita w standardzie PPS oraz logarytm liczby publicznych punktów ładowania na 100 tys. mieszkańców. Relacja kosztu EV do samochodu benzynowego została sprawdzona w modelach porównawczych, ale nie jest predyktorem w tym wariancie. Etap polityki UE nie jest dodawany jako impuls do prognozy; pozostaje zmienną opisową.
 
-Wynikiem modelu jest udział EV w nowych rejestracjach. Przeliczenie udziału na liczbę samochodów we flocie wymaga osobnego połączenia z prognozą całkowitych rejestracji i przyjęcia założeń o wycofywaniu pojazdów.
+Model najpierw prognozuje udział EV w nowych rejestracjach, a następnie przelicza go na liczbę EV we flocie, łącząc z prognozą całkowitych rejestracji. Wyniki liczebności i energii przedstawiono w sekcji 4.4; wykorzystują one jawne założenie o braku wycofań pojazdów.
 
 ---
 
@@ -18,10 +18,10 @@ W analizie rozróżniono okres walidacji historycznej, końcowe dopasowanie mode
 **1) Walidacja historyczna**
 - **Zbiór treningowy:** lata 2020–2023; na tych danych oszacowano współczynniki użyte do walidacji.
 - **Zbiór testowy:** lata 2024–2025; posłużył do oceny predykcji poza próbą treningową.
-- **Wyniki:** model podstawowy uzyskał MAE 7,15 p.p. i RMSE 10,99 p.p. na 54 obserwacjach, a model z ładowarkami MAE 5,44 p.p. i RMSE 7,88 p.p. na 53 obserwacjach. Różnica liczby obserwacji wynika z dostępności kompletnych danych wymaganych przez dany wariant modelu.
+- **Wyniki:** model podstawowy uzyskał MAE 7,15 p.p. i RMSE 10,99 p.p. na 54 obserwacjach, a model z relacją kosztu i ładowarkami MAE 5,44 p.p. i RMSE 7,88 p.p. na 53 obserwacjach. Różnica liczby obserwacji wynika z dostępności kompletnych danych wymaganych przez dany wariant modelu.
 
 **2) Końcowe dopasowanie modelu**
-- Do obliczenia prognozy końcowej model podstawowy jest estymowany na 431 kompletnych obserwacjach z lat 2009–2025 dla 28 państw. Model rozszerzony, wymagający dodatkowo danych o ładowarkach, jest estymowany na 154 kompletnych obserwacjach z lat 2020–2025 dla 27 państw.
+- Do obliczenia prognozy końcowej model podstawowy jest estymowany na 431 kompletnych obserwacjach z lat 2009–2025 dla 28 państw. Model rozszerzony z relacją kosztu obejmuje 154 kompletne obserwacje z lat 2020–2025 dla 27 państw. Wybrany wariant scenariuszowy bez kosztu wykorzystuje 171 obserwacji kompletnych dla zmiennej zależnej, PKB i ładowarek, z lat 2020–2025 dla 30 państw.
 - Współczynniki z tych dopasowań są używane do prognozowania przyszłych wartości. Wyniki walidacji z punktu 1 pochodzą z odrębnych estymacji: w nich lata 2024–2025 pozostają poza próbą treningową.
 
 **3) Okres prognostyczny (2026–2040)**
@@ -83,13 +83,16 @@ W analizie rozróżniono okres walidacji historycznej, końcowe dopasowanie mode
 - PKB: trzy liniowe trendy historyczne zakotwiczone w wartości Polski z 2025 r.
 - Ładowarki: krzywa logistyczna dopasowana do danych Polski z lat 2020–2025; przyszły przyrost jest mnożony przez 0,75, 1,00 lub 1,25.
 - Scenariusze są warunkową analizą wrażliwości, a nie prognozami o przypisanym prawdopodobieństwie.
-- W prognozie nie dodaje się impulsu polityki UE ani prognozowanej relacji kosztu.
+- Scenariusze są trendowe: nie dodaje się do równania regresji impulsu polityki UE ani prognozowanej relacji kosztu.
+
+Cele UE dotyczą średnich emisji CO₂ nowych pojazdów w flotach producentów, a nie bezpośrednio udziału BEV+PHEV w rejestracjach w Polsce. Ponieważ PHEV mogą emitować CO₂, a model nie odwzorowuje emisji poszczególnych napędów ani mechanizmu zgodności producentów, celów regulacyjnych nie przeliczono mechanicznie na udział EV. Regulacje pozostają kontekstem interpretacyjnym, a nie osobnym ograniczeniem modelu.
 
 #### 4.1.3.4 Struktura danych panelowych
 W analizie wykorzystano dwa panele analityczne, ponieważ model rozszerzony wymaga kompletnej informacji o infrastrukturze ładowania:
 
 - **Panel podstawowy:** po odrzuceniu niekompletnych obserwacji do końcowego dopasowania pozostało 431 obserwacji z lat 2009–2025 i 28 państw.
-- **Panel rozszerzony:** do końcowego dopasowania pozostało 154 obserwacje z lat 2020–2025 i 27 państw.
+- **Panel rozszerzony z kosztem:** do końcowego dopasowania pozostało 154 obserwacje z lat 2020–2025 i 27 państw.
+- **Wariant scenariuszowy bez kosztu:** po uwzględnieniu kompletności tylko dla zmiennej zależnej, PKB i ładowarek wykorzystano 171 obserwacji z lat 2020–2025 i 30 państw.
 - **Walidacja historyczna:** wykorzystuje osobny podział czasowy: trening 2020–2023 oraz test 2024–2025. Liczba obserwacji testowych wynosi 54 dla modelu podstawowego i 53 dla rozszerzonego.
 
 Liczebności dotyczą obserwacji kompletnych dla zmiennych wymaganych przez dany wariant modelu. Różnice między panelami wynikają z zakresu dostępnych danych oraz dodatkowego wymogu kompletności zmiennej opisującej ładowarki.
@@ -127,15 +130,17 @@ Model obejmuje 154 obserwacje z lat 2020–2025 i 27 państw; R², MAE i RMSE s�
 
 ### 4.2.3 Wariant scenariuszowy bez relacji kosztu
 
-Wariant użyty do tworzenia trzech ścieżek wejściowych zawiera PKB per capita PPS i logarytm liczby ładowarek. Relacja kosztu nie jest regresorem; dostępność jej danych jest jednak wymagana przy doborze 154 kompletnych obserwacji, co zachowuje zgodność próby z porównywanym modelem rozszerzonym.
+Wariant użyty do tworzenia trzech ścieżek wejściowych zawiera PKB per capita PPS i logarytm liczby ładowarek. Relacja kosztu nie jest regresorem ani warunkiem kompletności próby; model obejmuje 171 obserwacji z 30 państw w latach 2020–2025.
 
 | Zmienna | Współczynnik (β) | Błąd standardowy | z | p-value |
 |---|---:|---:|---:|---:|
-| Stała | -5,8261 | 0,3014 | -19,3313 | 2,93e-83 |
-| PKB per capita PPS | 5,1471e-05 | 8,6147e-06 | 5,9747 | 2,30e-09 |
-| Log(1 + punkty ładowania na 100 tys. mieszkańców) | 0,4243 | 0,0534 | 7,9410 | 2,01e-15 |
+| Stała | -5,6553 | 0,4409 | -12,8271 | 1,16e-37 |
+| PKB per capita PPS | 3,7792e-05 | 8,3568e-06 | 4,5223 | 6,12e-06 |
+| Log(1 + punkty ładowania na 100 tys. mieszkańców) | 0,5062 | 0,0703 | 7,2043 | 5,83e-13 |
 
-Dopasowanie obejmuje 154 obserwacje z 27 państw i osiąga R² = 0,9534 w próbie estymacyjnej. Istotność statystyczna predyktorów nie oznacza sama w sobie związku przyczynowego. W osobnym teście wariant bez relacji kosztu uzyskał R² = 0,7818, MAE = 6,66 p.p. i RMSE = 10,25 p.p. na 58 obserwacjach, wobec R² = 0,8053, MAE = 5,44 p.p. i RMSE = 7,88 p.p. na 53 obserwacjach dla wariantu z kosztem. Ponieważ próby testowe nie są identyczne, nie jest to rozstrzygające porównanie. Nowa prognoza scenariuszowa używa wariantu bez kosztu dopasowanego na wspólnej próbie 154 obserwacji.
+Dopasowanie obejmuje 171 obserwacji z 30 państw i osiąga R² = 0,9399 w próbie estymacyjnej. Błędy standardowe są odporne i klastrowane według państwa. Istotność statystyczna predyktorów nie oznacza sama w sobie związku przyczynowego.
+
+Porównanie walidacyjne na identycznej próbie testowej (53 obserwacje z lat 2024–2025) wskazuje R² = 0,8196, MAE = 5,26 p.p. i RMSE = 7,58 p.p. dla wariantu bez kosztu oraz odpowiednio 0,8053, 5,44 p.p. i 7,88 p.p. dla wariantu z kosztem. Oba warianty trenowano na tych samych 101 obserwacjach. Współczynnik relacji kosztu w tym modelu ma p = 0,3507. Na pełnej próbie bez kosztu (113 obserwacji treningowych, 58 testowych) uzyskano R² testowe = 0,7818, MAE = 6,66 p.p. i RMSE = 10,25 p.p.; wynik ten opisuje odrębny podział próby i nie powinien być porównywany wprost z walidacją wspólnej próby.
 
 ### 4.3 Konstrukcja scenariuszy wejściowych
 
@@ -149,21 +154,47 @@ Scenariusze różnią się dwiema ścieżkami wejściowymi:
 
 Każda ścieżka PKB jest zakotwiczona w polskiej wartości z 2025 r. (33 816,5 PPS na mieszkańca). Infrastruktura opiera się na krzywej logistycznej dopasowanej do danych Polski z lat 2020–2025, zakotwiczonej w gęstości około 39,8 punktu na 100 tys. mieszkańców w 2025 r. Mnożnik dotyczy przyszłego przyrostu ponad poziom z 2025 r., a nie całego poziomu infrastruktury.
 
-Prognozę modelu zakotwiczono w rzeczywistym udziale EV w Polsce w 2025 r. (12,96%) przez dodanie wspólnej korekty reszty modelu na skali logitowej. Korekta ta dopasowuje punkt startowy i nie stanowi impulsu polityki UE.
+Przyjęte warianty są scenariuszami trendowymi opartymi na ścieżkach PKB i ładowarek, bez jawnego wymuszania zgodności z regulacjami UE. Cele redukcji emisji nowych pojazdów, określone m.in. w [rozporządzeniu (UE) 2023/851](https://eur-lex.europa.eu/eli/reg/2023/851/oj/eng), odnoszą się do średnich emisji CO₂ flot producentów. Nie wyznaczają wprost udziału BEV+PHEV w polskich rejestracjach, dlatego nie zostały przeliczone na arbitralny próg udziału EV. Elastyczność rozliczania lat 2025–2027 wprowadzona [rozporządzeniem (UE) 2025/1214](https://eur-lex.europa.eu/eli/reg/2025/1214/oj/eng) również nie stanowi ścieżki udziału EV do 2040 r. Status regulacji po przeglądzie przewidzianym na 2026 r. należy zweryfikować przed złożeniem pracy.
+Rzeczywisty udział EV w 2025 r. (12,96%) jest wspólnym punktem odniesienia na wykresie i w tabeli, ale nie przesuwa predykcji regresji. Prognoza modelowa rozpoczyna się w 2026 r.; dlatego pierwszy rok może być niższy od ostatniej obserwacji. Zachowano wynik równania bez dodatkowej korekty reszty.
 
 | Rok | Ostrożny | Bazowy | Przyspieszony |
 |---|---:|---:|---:|
-| 2026 | 15,2% | 15,9% | 16,7% |
-| 2030 | 24,8% | 28,4% | 32,4% |
-| 2035 | 32,9% | 39,8% | 47,3% |
-| 2040 | 39,6% | 49,3% | 59,8% |
+| 2025 (obserwacja) | 12,96% | 12,96% | 12,96% |
+| 2026 | 11,9% | 12,5% | 13,1% |
+| 2030 | 20,1% | 23,2% | 26,4% |
+| 2035 | 26,3% | 31,7% | 37,7% |
+| 2040 | 30,8% | 38,4% | 46,8% |
 
 W 2040 r. ścieżki wejściowe osiągają odpowiednio: PKB 49 942 / 55 728 / 62 390 PPS na mieszkańca oraz 189 / 238 / 288 punktów ładowania na 100 tys. mieszkańców. Są to scenariusze wrażliwości, a nie prognozy probabilistyczne. Pliki wynikowe: [tabela scenariuszy](wyniki/wyniki_modelu/prognoza_scenariusze_wejsciowe_ev_2026_2040.csv), [wykres udziału EV](wyniki/wykresy/scenariusze_wejsciowe_ev_2020_2040.png) i [wykres ścieżek wejściowych](wyniki/wykresy/sciezki_wejsciowe_scenariuszy_ev_2020_2040.png).
 
+Prognozowanych udziałów BEV+PHEV nie należy interpretować jako ścieżki zgodnej z celami regulacyjnymi ani jako najbardziej prawdopodobnego wariantu rynku. Są to wyniki warunkowe względem historycznych zależności i przyjętych trendów wejściowych; nie modelują bezpośrednio reakcji rynku ani producentów na regulacje.
+
+W dodatkowym teście kroczącym dla Polski porównano trzy jednoroczne prognozy (2023–2025). Wariant bez korekty reszty uzyskał MAE 2,22 p.p. i RMSE 2,62 p.p., a wariant z korektą odpowiednio 3,06 p.p. i 3,60 p.p. Ze względu na małą liczbę testowanych prognoz wynik ma charakter diagnostyczny, nie rozstrzygający; nie stanowi dowodu, że korekta zawsze pogarsza prognozy.
+
 ### 4.4 Zakres prognozy i ograniczenia
 
-Przedstawione wartości są prognozą udziału EV w nowych rejestracjach, nie liczbą EV we flocie. Aby obliczyć liczbę pojazdów, należy zastosować prognozowany udział do prognozy wszystkich nowych rejestracji, a następnie skumulować nowe EV z bazową liczbą EV. Obecny moduł liczebności opiera się na osobnej prognozie rejestracji i nie uwzględnia wycofywania EV; dotychczasowe wyniki liczby EV korzystają ze starszych scenariuszy impulsowych UE, dlatego nie są wynikami przedstawionych tu trzech scenariuszy wejściowych.
+Prognozę liczby EV wyznaczono przez połączenie nowych scenariuszy udziału EV z prognozą całkowitych nowych rejestracji. Stan floty GUS po korekcie CEPiK za 2024 r. wynosi 22 951 213 samochodów osobowych. Po dodaniu oszacowanych rejestracji z 2025 r. wspólny punkt bazowy całkowitej floty wynosi 23 498 373; w 2040 r. prognoza osiąga 35 016 565 samochodów.
+
+| Rok | Całkowita flota samochodów osobowych |
+|---|---:|
+| 2025 | 23,50 mln |
+| 2030 | 26,65 mln |
+| 2035 | 30,49 mln |
+| 2040 | 35,02 mln |
+
+Punktem początkowym dla liczby EV jest obserwowany stan z 2025 r.: 202 955 pojazdów. Nowe EV w każdym kolejnym roku obliczono jako prognozowany udział EV w rejestracjach pomnożony przez prognozę wszystkich nowych rejestracji. Wyniki kumulowano bez odejmowania pojazdów wycofywanych z eksploatacji.
+
+| Scenariusz | EV 2030 | Energia 2030 | EV 2035 | Energia 2035 | EV 2040 | Energia 2040 |
+|---|---:|---:|---:|---:|---:|---:|
+| Ostrożny | 0,715 mln | 2,12 TWh | 1,647 mln | 4,89 TWh | 2,963 mln | 8,80 TWh |
+| Bazowy | 0,775 mln | 2,30 TWh | 1,881 mln | 5,59 TWh | 3,502 mln | 10,40 TWh |
+| Przyspieszony | 0,838 mln | 2,49 TWh | 2,132 mln | 6,33 TWh | 4,093 mln | 12,16 TWh |
+
+Zużycie energii oznacza szacowane zapotrzebowanie roczne przy założeniu 15 tys. km przebiegu, 18 kWh/100 km i 10% strat ładowania, czyli 2 970 kWh rocznie na EV. Nie jest to skumulowana energia zużyta w całym okresie prognozy.
+
+Pliki wynikowe: [połączona tabela floty, liczby EV i energii](wyniki/wyniki_modelu/prognoza_scenariusze_wejsciowe_flota_energia_ev_2025_2040.csv) oraz [wykres floty i energii](wyniki/wykresy/prognoza_scenariusze_wejsciowe_flota_energia_ev_2024_2040.png).
 
 Warianty wejściowe są deterministycznymi założeniami analizy wrażliwości. Nie obejmują przedziałów predykcji ani oszacowanych prawdopodobieństw. Model panelowy kontroluje stałe różnice między państwami, lecz nie identyfikuje samodzielnie efektów przyczynowych. Relacja kosztu była testowana, ale w modelu rozszerzonym jej współczynnik nie był istotny statystycznie; pominięcie jej w scenariuszowym równaniu należy traktować jako decyzję specyfikacyjną, a nie dowód braku znaczenia kosztów.
+Warianty wejściowe są deterministycznymi założeniami analizy wrażliwości. Nie obejmują przedziałów predykcji ani oszacowanych prawdopodobieństw. Model panelowy kontroluje stałe różnice między państwami, lecz nie identyfikuje samodzielnie efektów przyczynowych. Relacja kosztu była testowana, ale w modelu rozszerzonym jej współczynnik nie był istotny statystycznie; pominięcie jej w scenariuszowym równaniu należy traktować jako decyzję specyfikacyjną, a nie dowód braku znaczenia kosztów. Flota całkowita jest ekstrapolowana bez modelowania wycofań aut, a liczba EV we flocie jest kumulowana bez odejmowania wycofań EV; wyniki długookresowe należy interpretować jako uproszczone projekcje warunkowe.
 
 Wartości R² obu modeli nie stanowią bezpośrednio porównywalnego testu przewagi jednego wariantu, ponieważ modele oszacowano na różnych okresach i liczbach obserwacji. Do porównania predykcyjnego służą wyniki walidacji historycznej, w której oba warianty oceniono na wydzielonych obserwacjach z lat 2024–2025.

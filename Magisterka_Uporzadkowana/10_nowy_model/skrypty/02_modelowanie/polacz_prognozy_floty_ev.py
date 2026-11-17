@@ -7,12 +7,13 @@ from matplotlib.ticker import FuncFormatter
 
 KATALOG_PROJEKTU = Path(__file__).resolve().parents[2]
 KATALOG_DANYCH = KATALOG_PROJEKTU / "dane_przetworzone"
-KATALOG_WYNIKOW = KATALOG_PROJEKTU / "wyniki" / "wyniki_modelu"
+KATALOG_ARCHIWUM = KATALOG_PROJEKTU / "wyniki" / "archiwum" / "starsze_scenariusze"
+KATALOG_WYNIKOW = KATALOG_ARCHIWUM / "wyniki_modelu"
 PLIK_EV = KATALOG_WYNIKOW / "prognoza_liczby_ev_rocznie_scenariusze_2025_2040.csv"
 PLIK_SAMOCHODY = KATALOG_DANYCH / "tabele_panelowe" / "tabela_samochody_panel.csv"
-PLIK_FLOTA = KATALOG_WYNIKOW / "prognoza_calkowitej_flota_samochodow_2025_2040.csv"
+PLIK_FLOTA = KATALOG_PROJEKTU / "wyniki" / "wyniki_modelu" / "prognoza_calkowitej_flota_samochodow_2025_2040.csv"
 PLIK_WYNIKOWY = KATALOG_WYNIKOW / "prognoza_ev_i_calkowitej_floty_2024_2040.csv"
-PLIK_WYKRESU = KATALOG_PROJEKTU / "wyniki" / "wykresy" / "prognoza_ev_i_udzialu_we_flocie_2024_2040.png"
+PLIK_WYKRESU = KATALOG_ARCHIWUM / "wykresy" / "prognoza_ev_i_udzialu_we_flocie_2024_2040.png"
 
 
 def formatuj_tysiace(wartosc, _):
@@ -61,6 +62,7 @@ def main() -> None:
             * 100
         )
     wynik.to_csv(PLIK_WYNIKOWY, index=False, encoding="utf-8-sig")
+    PLIK_WYKRESU.parent.mkdir(parents=True, exist_ok=True)
 
     fig, axes = plt.subplots(2, 1, figsize=(13, 11), sharex=True)
     kolory = {"realistyczny": "#176b87", "umiarkowanie_optymistyczny": "#d97706", "optymistyczny": "#15803d"}

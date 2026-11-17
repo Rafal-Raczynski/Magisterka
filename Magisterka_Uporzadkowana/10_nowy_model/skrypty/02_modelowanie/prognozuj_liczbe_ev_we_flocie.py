@@ -8,10 +8,11 @@ import pandas as pd
 KATALOG_PROJEKTU = Path(__file__).resolve().parents[2]
 KATALOG_DANYCH = KATALOG_PROJEKTU / "dane_przetworzone"
 PLIK_SAMOCHODY = KATALOG_DANYCH / "tabele_panelowe" / "tabela_samochody_panel.csv"
-PLIK_SCENARIUSZE = KATALOG_PROJEKTU / "wyniki" / "wyniki_modelu" / "prognoza_scenariusze_impuls_ue_ev_2026_2040.csv"
-KATALOG_WYNIKOW = KATALOG_PROJEKTU / "wyniki" / "wyniki_modelu"
+KATALOG_ARCHIWUM = KATALOG_PROJEKTU / "wyniki" / "archiwum" / "starsze_scenariusze"
+PLIK_SCENARIUSZE = KATALOG_ARCHIWUM / "wyniki_modelu" / "prognoza_scenariusze_impuls_ue_ev_2026_2040.csv"
+KATALOG_WYNIKOW = KATALOG_ARCHIWUM / "wyniki_modelu"
 PLIK_WYNIKOWY = KATALOG_WYNIKOW / "prognoza_liczby_ev_we_flocie_2026_2040.csv"
-PLIK_WYKRESU = KATALOG_PROJEKTU / "wyniki" / "wykresy" / "prognoza_liczby_ev_we_flocie_2025_2040.png"
+PLIK_WYKRESU = KATALOG_ARCHIWUM / "wykresy" / "prognoza_liczby_ev_we_flocie_2025_2040.png"
 PLIK_PODSUMOWANIA = KATALOG_WYNIKOW / "prognoza_liczby_ev_rocznie_scenariusze_2025_2040.csv"
 def main() -> None:
     samochody = pd.read_csv(PLIK_SAMOCHODY)
@@ -88,6 +89,7 @@ def main() -> None:
     ax.spines["right"].set_visible(False)
     ax.legend(loc="upper left")
     fig.tight_layout()
+    PLIK_WYKRESU.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(PLIK_WYKRESU, dpi=220)
     plt.close(fig)
 

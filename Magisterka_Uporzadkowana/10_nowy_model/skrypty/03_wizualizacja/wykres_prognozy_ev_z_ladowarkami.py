@@ -6,11 +6,11 @@ import pandas as pd
 
 KATALOG_PROJEKTU = Path(__file__).resolve().parents[2]
 KATALOG_DANYCH = KATALOG_PROJEKTU / "dane_przetworzone"
+KATALOG_WYKRESOW = KATALOG_PROJEKTU / "wyniki" / "archiwum" / "starsze_scenariusze" / "wykresy"
 PLIK_HISTORII_EV = KATALOG_PROJEKTU / "wyniki" / "wyniki_modelu" / "wyniki_modelu_ev_z_ladowarkami_historyczne.csv"
 PLIK_PROGNOZY_EV = KATALOG_PROJEKTU / "wyniki" / "wyniki_modelu" / "prognoza_udzialu_ev_z_ladowarkami_2026_2040.csv"
 PLIK_LADOWARKI = KATALOG_DANYCH / "tabele_panelowe" / "tabela_ladowarki_panel.csv"
 PLIK_PROGNOZY_LADOWAREK = KATALOG_DANYCH / "scenariusze" / "prognoza_ladowarek_polska_2026_2040.csv"
-KATALOG_WYKRESOW = KATALOG_PROJEKTU / "wyniki" / "wykresy"
 PLIK_WYKRESU_EV = KATALOG_WYKRESOW / "wykres_prognozy_ev_z_ladowarkami_2026_2040.png"
 PLIK_WYKRESU_LADOWAREK = KATALOG_WYKRESOW / "wykres_prognozy_ladowarek_2020_2040.png"
 

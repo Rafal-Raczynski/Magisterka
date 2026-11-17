@@ -7,10 +7,11 @@ import pandas as pd
 
 KATALOG_PROJEKTU = Path(__file__).resolve().parents[2]
 KATALOG_DANYCH = KATALOG_PROJEKTU / "dane_przetworzone"
+KATALOG_ARCHIWUM = KATALOG_PROJEKTU / "wyniki" / "archiwum" / "starsze_scenariusze"
 PLIK_BAZY = KATALOG_PROJEKTU / "wyniki" / "wyniki_modelu" / "prognoza_udzialu_ev_z_ladowarkami_2026_2040.csv"
 PLIK_HISTORII_MODELU = KATALOG_PROJEKTU / "wyniki" / "wyniki_modelu" / "wyniki_modelu_ev_z_ladowarkami_historyczne.csv"
-PLIK_WYNIKOWY = KATALOG_PROJEKTU / "wyniki" / "wyniki_modelu" / "prognoza_scenariusze_impuls_ue_ev_2026_2040.csv"
-PLIK_WYKRESU = KATALOG_PROJEKTU / "wyniki" / "wykresy" / "porownanie_scenariuszy_impuls_ue_ev_2025_2040.png"
+PLIK_WYNIKOWY = KATALOG_ARCHIWUM / "wyniki_modelu" / "prognoza_scenariusze_impuls_ue_ev_2026_2040.csv"
+PLIK_WYKRESU = KATALOG_ARCHIWUM / "wykresy" / "porownanie_scenariuszy_impuls_ue_ev_2025_2040.png"
 
 SCENARIUSZE = {
     "realistyczny": 0.0,
@@ -57,6 +58,7 @@ def main() -> None:
         wyniki.append(dane)
 
     wynik = pd.concat(wyniki, ignore_index=True)
+    PLIK_WYNIKOWY.parent.mkdir(parents=True, exist_ok=True)
     wynik.to_csv(PLIK_WYNIKOWY, index=False, encoding="utf-8-sig")
 
     historia = historia[
@@ -116,6 +118,7 @@ def main() -> None:
     ax.spines["right"].set_visible(False)
     ax.legend(loc="upper left")
     fig.tight_layout()
+    PLIK_WYKRESU.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(PLIK_WYKRESU, dpi=220)
     plt.close(fig)
 

@@ -31,24 +31,28 @@ def main() -> None:
         }
     )
     panel = panel[panel["rok"].between(2020, 2025)].copy()
-    panel["log_ladowarki"] = np.log1p(panel["punkty_ladowania_na_100_tys_mieszkancow"].clip(lower=0))
-    panel["logit_ev"] = logit(panel["procent_ev_w_nowych_rejestracjach"] / 100)
-    wyniki = []
+    panel["log_ladowarki"] = np.log1p(
+        panel["punkty_ladowania_na_100_tys_mieszkancow"].clip(lower=0)
+    )
+    panel["logit_ev"] = logit(
+        panel["procent_ev_w_nowych_rejestracjach"] / 100
+    )
 
-    for nazwa, cechy in {
-        "z_relacja_kosztu": ["pkb", "relacja", "log_ladowarki"],
-        "bez_relacji_kosztu": ["pkb", "log_ladowarki"],
-    }.items():
-        dane = panel.dropna(subset=["panstwo", "rok", "logit_ev", *cechy]).copy()
-        train = dane[dane["rok"] <= 2023]
-        test = dane[dane["rok"] >= 2024]
+    def ocen_wariant(dane, nazwa, cechy, etykieta_proby):
+        train = dane[dane["rok"] <= 2023].copy()
+        test = dane[dane["rok"] >= 2024].copy()
         panstwa = sorted(train["panstwo"].unique())
         x_train = macierz(train, panstwa, cechy)
-        x_test = macierz(test, panstwa, cechy).reindex(columns=x_train.columns, fill_value=0)
-        model = sm.OLS(train["logit_ev"], x_train).fit(cov_type="cluster", cov_kwds={"groups": train["panstwo"]})
+        x_test = macierz(test, panstwa, cechy).reindex(
+            columns=x_train.columns, fill_value=0
+        )
+        model = sm.OLS(train["logit_ev"], x_train).fit(
+            cov_type="cluster", cov_kwds={"groups": train["panstwo"]}
+        )
         przewidywany = 1 / (1 + np.exp(-model.predict(x_test))) * 100
         rzeczywisty = test["procent_ev_w_nowych_rejestracjach"]
-        wyniki.append({
+        return {
+            "proba": etykieta_proby,
             "model": nazwa,
             "r2_estymacja": model.rsquared,
             "r2_test": r2_score(rzeczywisty, przewidywany),
@@ -57,7 +61,37 @@ def main() -> None:
             "p_value_relacja": model.pvalues.get("relacja", np.nan),
             "obserwacje_estymacja": len(train),
             "obserwacje_test": len(test),
-        })
+            "panstwa_estymacja": train["panstwo"].nunique(),
+            "panstwa_test": test["panstwo"].nunique(),
+        }
+
+    wspolne = panel.dropna(
+        subset=["panstwo", "rok", "logit_ev", "pkb", "relacja", "log_ladowarki"]
+    ).copy()
+    pelna_proba_bez_kosztu = panel.dropna(
+        subset=["panstwo", "rok", "logit_ev", "pkb", "log_ladowarki"]
+    ).copy()
+
+    wyniki = [
+        ocen_wariant(
+            wspolne,
+            "z_relacja_kosztu",
+            ["pkb", "relacja", "log_ladowarki"],
+            "wspolna_proba",
+        ),
+        ocen_wariant(
+            wspolne,
+            "bez_relacji_kosztu",
+            ["pkb", "log_ladowarki"],
+            "wspolna_proba",
+        ),
+        ocen_wariant(
+            pelna_proba_bez_kosztu,
+            "bez_relacji_kosztu",
+            ["pkb", "log_ladowarki"],
+            "pelna_proba_bez_kosztu",
+        ),
+    ]
 
     wynik = pd.DataFrame(wyniki)
     PLIK_WYNIKOWY.parent.mkdir(parents=True, exist_ok=True)

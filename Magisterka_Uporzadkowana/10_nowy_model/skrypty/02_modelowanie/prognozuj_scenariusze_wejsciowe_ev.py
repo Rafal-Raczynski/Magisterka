@@ -123,7 +123,6 @@ def main() -> None:
         "rok",
         "procent_ev_w_nowych_rejestracjach",
         "pkb_per_capita_pps",
-        "relacja_kosztu_ev_do_benzyny",
         "punkty_ladowania_na_100_tys_mieszkancow",
     ]
     dane = dane.dropna(subset=wymagane).copy()
@@ -142,14 +141,10 @@ def main() -> None:
         (dane["panstwo"] == "Polska") & (dane["rok"] == 2025)
     ]
     if wiersz_2025.empty:
-        raise ValueError("Brak obserwacji Polski z 2025 r. do zakotwiczenia prognozy.")
-    dopasowanie_2025_logit = float(
-        model.predict(x.loc[wiersz_2025.index]).iloc[0]
-    )
+        raise ValueError("Brak obserwacji Polski z 2025 r. jako punktu odniesienia.")
     udzial_2025 = float(
         wiersz_2025["procent_ev_w_nowych_rejestracjach"].iloc[0]
     ) / 100
-    korekta_zakotwiczenia = logit(pd.Series([udzial_2025])).iloc[0] - dopasowanie_2025_logit
 
     scenariusze = []
     for nazwa, zalozenia in SCENARIUSZE.items():
@@ -178,7 +173,7 @@ def main() -> None:
         )
         przyszlosc["scenariusz"] = nazwa
         przyszlosc["prognozowany_udzial_ev_procent"] = (
-            sigmoid(model.predict(x_przyszlosc) + korekta_zakotwiczenia) * 100
+            sigmoid(model.predict(x_przyszlosc)) * 100
         )
         scenariusze.append(przyszlosc)
 
@@ -213,15 +208,7 @@ def main() -> None:
     for nazwa, grupa in wynik.groupby("scenariusz"):
         ax.plot(
             np.r_[2025, grupa["rok"]],
-            np.r_[
-                float(
-                    historia_ev.loc[
-                        historia_ev["rok"] == 2025,
-                        "procent_ev_w_nowych_rejestracjach",
-                    ].iloc[0]
-                ),
-                grupa["prognozowany_udzial_ev_procent"],
-            ],
+            np.r_[udzial_2025 * 100, grupa["prognozowany_udzial_ev_procent"]],
             "o-",
             linewidth=2.4,
             color=kolory[nazwa],
@@ -299,7 +286,7 @@ def main() -> None:
     print(f"R2 modelu PKB + ładowarki: {model.rsquared:.4f}")
     print(f"Obserwacje estymacyjne: {len(dane)}; państwa: {len(panstwa)}")
     print(f"Udział rzeczywisty EV w Polsce w 2025 r.: {udzial_2025 * 100:.2f}%")
-    print(f"Korekta zakotwiczenia prognozy (logit): {korekta_zakotwiczenia:.4f}")
+    print("Prognozy od 2026 r. są niekorygowane; obserwacja z 2025 r. jest pokazana oddzielnie.")
     print("Relacja kosztu nie jest regresorem w tym wariancie.")
     print(f"Zapisano scenariusze: {PLIK_WYNIKOWY}")
     print(f"Zapisano wykres: {PLIK_WYKRESU}")

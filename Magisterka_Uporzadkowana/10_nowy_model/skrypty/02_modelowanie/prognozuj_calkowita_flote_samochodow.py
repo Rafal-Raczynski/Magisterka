@@ -16,7 +16,7 @@ PLIK_WYKRESU = KATALOG_PROJEKTU / "wyniki" / "wykresy" / "prognoza_calkowitej_fl
 
 
 def formatuj_tysiace(wartosc, _):
-    return f"{wartosc:,.0f}".replace(",", " ")
+    return f"{wartosc / 1_000_000:.0f}"
 
 
 def main() -> None:
@@ -55,6 +55,7 @@ def main() -> None:
     wynik.to_csv(PLIK_WYNIKOWY, index=False, encoding="utf-8-sig")
 
     historia = historia_gus.sort_values("rok")
+    historia = historia.loc[historia["rok"].between(2010, 2024)]
 
     fig, ax = plt.subplots(figsize=(13, 7.5))
     ax.plot(
@@ -77,9 +78,12 @@ def main() -> None:
     ax.axvspan(2024.5, 2040.5, color="#334155", alpha=0.04)
     ax.set_title("Całkowita liczba samochodów osobowych w Polsce, dane GUS i prognoza")
     ax.set_xlabel("Rok")
-    ax.set_ylabel("Liczba samochodów")
-    ax.set_xlim(1999, 2040.5)
-    ax.set_xticks(range(2000, 2041, 2))
+    ax.set_ylabel("Liczba samochodów (mln)")
+    ax.set_xlim(2010, 2040.5)
+    ax.set_xticks(range(2010, 2041, 2))
+    dolna_granica = np.floor(historia["szacowana_calkowita_flota_samochodow_osobowych"].min() / 5_000_000) * 5_000_000
+    gorna_granica = np.ceil(wynik["szacowana_calkowita_flota_samochodow_osobowych"].max() / 5_000_000) * 5_000_000
+    ax.set_yticks(np.arange(dolna_granica, gorna_granica + 1, 5_000_000))
     ax.yaxis.set_major_formatter(FuncFormatter(formatuj_tysiace))
     ax.grid(axis="y", linestyle=":", alpha=0.55)
     ax.spines["top"].set_visible(False)

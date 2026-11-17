@@ -7,11 +7,12 @@ from matplotlib.ticker import FuncFormatter
 
 KATALOG_PROJEKTU = Path(__file__).resolve().parents[2]
 KATALOG_DANYCH = KATALOG_PROJEKTU / "dane_przetworzone"
-PLIK_FLOTA_EV = KATALOG_PROJEKTU / "wyniki" / "wyniki_modelu" / "prognoza_liczby_ev_rocznie_scenariusze_2025_2040.csv"
+KATALOG_ARCHIWUM = KATALOG_PROJEKTU / "wyniki" / "archiwum" / "starsze_scenariusze"
+PLIK_FLOTA_EV = KATALOG_ARCHIWUM / "wyniki_modelu" / "prognoza_liczby_ev_rocznie_scenariusze_2025_2040.csv"
 PLIK_ZALOZEN = KATALOG_DANYCH / "scenariusze" / "zalozenia_zuzycia_energii_ev.csv"
-KATALOG_WYNIKOW = KATALOG_PROJEKTU / "wyniki" / "zuzycie_energii"
+KATALOG_WYNIKOW = KATALOG_ARCHIWUM / "zuzycie_energii"
 PLIK_WYNIKOWY = KATALOG_WYNIKOW / "prognoza_zuzycia_energii_ev_2025_2040.csv"
-PLIK_WYKRESU = KATALOG_PROJEKTU / "wyniki" / "wykresy" / "prognoza_zuzycia_energii_ev_2025_2040.png"
+PLIK_WYKRESU = KATALOG_ARCHIWUM / "wykresy" / "prognoza_zuzycia_energii_ev_2025_2040.png"
 
 
 def formatuj_twh(wartosc, _):
@@ -64,6 +65,7 @@ def main() -> None:
     ax.spines["right"].set_visible(False)
     ax.legend(loc="upper left")
     fig.tight_layout()
+    PLIK_WYKRESU.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(PLIK_WYKRESU, dpi=220)
     plt.close(fig)
 

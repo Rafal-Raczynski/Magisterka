@@ -6,8 +6,9 @@ from matplotlib.ticker import FuncFormatter
 
 
 KATALOG_PROJEKTU = Path(__file__).resolve().parents[2]
-PLIK_DANYCH = KATALOG_PROJEKTU / "wyniki" / "wyniki_modelu" / "prognoza_liczby_ev_rocznie_scenariusze_2025_2040.csv"
-PLIK_WYKRESU = KATALOG_PROJEKTU / "wyniki" / "wykresy" / "prognoza_liczby_ev_w_polsce_2025_2040.png"
+KATALOG_ARCHIWUM = KATALOG_PROJEKTU / "wyniki" / "archiwum" / "starsze_scenariusze"
+PLIK_DANYCH = KATALOG_ARCHIWUM / "wyniki_modelu" / "prognoza_liczby_ev_rocznie_scenariusze_2025_2040.csv"
+PLIK_WYKRESU = KATALOG_ARCHIWUM / "wykresy" / "prognoza_liczby_ev_w_polsce_2025_2040.png"
 
 
 def formatuj_tysiace(wartosc, _):
@@ -52,6 +53,7 @@ def main() -> None:
     ax.spines["right"].set_visible(False)
     ax.legend(loc="upper left", framealpha=0.95)
     fig.tight_layout()
+    PLIK_WYKRESU.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(PLIK_WYKRESU, dpi=220)
     plt.close(fig)
     print(f"Zapisano wykres: {PLIK_WYKRESU}")

@@ -6,10 +6,11 @@ import pandas as pd
 
 KATALOG_PROJEKTU = Path(__file__).resolve().parents[2]
 KATALOG_DANYCH = KATALOG_PROJEKTU / "dane_przetworzone"
+KATALOG_WYKRESOW = KATALOG_PROJEKTU / "wyniki" / "archiwum" / "starsze_scenariusze" / "wykresy"
 PLIK_PANELU = KATALOG_DANYCH / "panele_analityczne" / "panel_analityczny_rozszerzony.csv"
 PLIK_SCENARIUSZA = KATALOG_DANYCH / "scenariusze" / "scenariusz_ev_2026_2040.csv"
 PLIK_PROGNOZY_EV = KATALOG_PROJEKTU / "wyniki" / "wyniki_modelu" / "prognoza_udzialu_ev_z_ladowarkami_2026_2040.csv"
-PLIK_WYKRESU = KATALOG_PROJEKTU / "wyniki" / "wykresy" / "zmiany_zmiennych_wejsciowych_modelu_ev_2020_2040.png"
+PLIK_WYKRESU = KATALOG_WYKRESOW / "zmiany_zmiennych_wejsciowych_modelu_ev_2020_2040.png"
 
 
 def main() -> None:
@@ -79,6 +80,7 @@ def main() -> None:
     ax.spines["right"].set_visible(False)
     ax.legend(loc="upper left", framealpha=0.95)
     fig.tight_layout()
+    KATALOG_WYKRESOW.mkdir(parents=True, exist_ok=True)
     fig.savefig(PLIK_WYKRESU, dpi=220)
     plt.close(fig)
     print(f"Zapisano wykres: {PLIK_WYKRESU}")

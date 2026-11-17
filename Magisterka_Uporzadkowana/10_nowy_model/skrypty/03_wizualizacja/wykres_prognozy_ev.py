@@ -7,15 +7,16 @@ import pandas as pd
 
 KATALOG_PROJEKTU = Path(__file__).resolve().parents[2]
 KATALOG_DANYCH = KATALOG_PROJEKTU / "dane_przetworzone"
+KATALOG_WYKRESOW = KATALOG_PROJEKTU / "wyniki" / "archiwum" / "starsze_scenariusze" / "wykresy"
 PLIK_PROGNOZY = KATALOG_PROJEKTU / "wyniki" / "wyniki_modelu" / "prognoza_udzialu_ev_2026_2040.csv"
 PLIK_HISTORII = KATALOG_PROJEKTU / "wyniki" / "wyniki_modelu" / "wyniki_modelu_ev_historyczne.csv"
 PLIK_PANELU = KATALOG_DANYCH / "panele_analityczne" / "panel_analityczny_podstawowy.csv"
-PLIK_WYKRESU = KATALOG_PROJEKTU / "wyniki" / "wykresy" / "wykres_prognozy_udzialu_ev_2026_2040.png"
-PLIK_WYKRESU_ZMIENNYCH = KATALOG_PROJEKTU / "wyniki" / "wykresy" / "wykres_zmiennych_prognozy_ev_2026_2040.png"
+PLIK_WYKRESU = KATALOG_WYKRESOW / "wykres_prognozy_udzialu_ev_2026_2040.png"
+PLIK_WYKRESU_ZMIENNYCH = KATALOG_WYKRESOW / "wykres_zmiennych_prognozy_ev_2026_2040.png"
 
 
 def main() -> None:
-    KATALOG_PROJEKTU.joinpath("wyniki", "wykresy").mkdir(parents=True, exist_ok=True)
+        KATALOG_WYKRESOW.mkdir(parents=True, exist_ok=True)
     historia = pd.read_csv(PLIK_HISTORII)
     historia = historia[historia["panstwo"] == "Polska"].sort_values("rok")
     panel = pd.read_csv(PLIK_PANELU)
