@@ -363,6 +363,28 @@ Wartości oznaczają energię zużywaną w danym roku, a nie sumę energii za ca
 
 ## Odtwarzalność
 
+### Pliki używane w aktualnym wariancie
+
+Poniższa lista dotyczy końcowego scenariusza trendowego bez jawnego wymuszania ścieżki regulacyjnej UE. Pliki z katalogu `wyniki/archiwum/starsze_scenariusze/` nie są źródłem aktualnych wyników.
+
+| Etap | Plik | Rola |
+|------|------|------|
+| Dane | `dane_przetworzone/panele_analityczne/panel_analityczny_rozszerzony.csv` | Panel EV, PKB i ładowarek używany do estymacji modelu scenariuszowego |
+| Dane | `dane_przetworzone/panele_analityczne/panel_analityczny_podstawowy.csv` | Historyczny panel udziału EV i dane do trendów PKB |
+| Dane | `dane_przetworzone/tabele_panelowe/tabela_ladowarki_panel.csv` | Historia infrastruktury ładowania w Polsce |
+| Dane | `dane_przetworzone/tabele_panelowe/tabela_samochody_panel.csv` | Flota EV, rejestracje i udział EV |
+| Dane | `dane_surowe/rejestracje_i_flota/TRAN_1733_CTAB_20260913121634.csv` | Kotwica GUS dla całkowitej floty samochodów osobowych |
+| Założenia | `dane_przetworzone/scenariusze/zalozenia_zuzycia_energii_ev.csv` | Parametry przeliczenia floty EV na TWh |
+| Model | `skrypty/02_modelowanie/prognozuj_scenariusze_wejsciowe_ev.py` | Estymacja i prognoza udziału EV w trzech scenariuszach |
+| Model | `skrypty/02_modelowanie/prognozuj_calkowita_flote_samochodow.py` | Prognoza całkowitej floty i nowych rejestracji |
+| Model | `skrypty/02_modelowanie/polacz_scenariusze_wejsciowe_flota_energia.py` | Połączenie udziałów EV, floty i energii |
+| Walidacja | `skrypty/02_modelowanie/walidacja_historyczna_modeli_ev.py` | Walidacja czasowa modeli |
+| Walidacja | `skrypty/02_modelowanie/porownaj_model_z_relacja_kosztu.py` | Porównanie wariantu z kosztem i bez kosztu |
+
+Modele `prognozuj_udzial_ev.py`, `prognozuj_udzial_ev_z_ladowarkami.py` i `prognozuj_udzial_ev_z_ladowarkami_bez_relacji.py` są wcześniejszymi wariantami estymacyjnymi. Nie tworzą aktualnego pliku scenariuszy i nie powinny być traktowane jako główne źródło wyników w rozdziale.
+
+### Kolejność odtwarzania
+
 Aktualny łańcuch obliczeń można odtworzyć w następującej kolejności:
 
 1. Przygotowanie tabel i paneli: skrypty w `skrypty/01_przygotowanie_danych/`.
@@ -370,7 +392,15 @@ Aktualny łańcuch obliczeń można odtworzyć w następującej kolejności:
 3. Prognoza całkowitej floty samochodów, zakotwiczona w GUS 2024: `skrypty/02_modelowanie/prognozuj_calkowita_flote_samochodow.py`.
 4. Połączenie scenariuszy udziału, floty EV i energii: `skrypty/02_modelowanie/polacz_scenariusze_wejsciowe_flota_energia.py`.
 
-Główne tabele wynikowe to `prognoza_scenariusze_wejsciowe_ev_2026_2040.csv`, `prognoza_calkowitej_flota_samochodow_2025_2040.csv` i `prognoza_scenariusze_wejsciowe_flota_energia_ev_2025_2040.csv`, zapisane w `wyniki/wyniki_modelu/`. Starsze wyniki impulsu UE są zachowane w `wyniki/archiwum/starsze_scenariusze/` i nie stanowią aktualnego wariantu prognozy.
+W praktyce skrypty należy uruchamiać w katalogu głównym workspace z użyciem interpretera projektu:
+
+```powershell
+.\.venv\Scripts\python.exe .\Magisterka_Uporzadkowana\10_nowy_model\skrypty\02_modelowanie\prognozuj_scenariusze_wejsciowe_ev.py
+.\.venv\Scripts\python.exe .\Magisterka_Uporzadkowana\10_nowy_model\skrypty\02_modelowanie\prognozuj_calkowita_flote_samochodow.py
+.\.venv\Scripts\python.exe .\Magisterka_Uporzadkowana\10_nowy_model\skrypty\02_modelowanie\polacz_scenariusze_wejsciowe_flota_energia.py
+```
+
+Główne tabele wynikowe to `prognoza_scenariusze_wejsciowe_ev_2026_2040.csv`, `prognoza_calkowitej_flota_samochodow_2025_2040.csv` i `prognoza_scenariusze_wejsciowe_flota_energia_ev_2025_2040.csv`, zapisane w `wyniki/wyniki_modelu/`. Wyniki walidacji i porównania modeli są zapisane odpowiednio w `walidacja_historyczna_modeli_ev.csv` i `porownanie_modeli_relacja_kosztu.csv`. Starsze wyniki impulsu UE są zachowane w `wyniki/archiwum/starsze_scenariusze/` i nie stanowią aktualnego wariantu prognozy.
 
 ---
 
