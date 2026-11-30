@@ -1,0 +1,2 @@
+
+    ("Zapotrzebowanie", "energia elektryczna", ZIELONY),

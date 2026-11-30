@@ -235,7 +235,7 @@ Porównanie wariantów z kosztem i bez kosztu wykonano także na identycznej pr�
 
 Na wspólnej próbie wariant bez kosztu uzyskał nieco lepsze metryki testowe. W modelu z kosztem jego współczynnik nie był istotny (p = 0,3507). Różnice są niewielkie i nie dowodzą, że koszty nie mają znaczenia; uzasadniają natomiast wybór prostszego wariantu bez kosztu do scenariuszy. Pełnopróbowa walidacja bez kosztu obejmuje więcej państw i obserwacji, dlatego jej metryk nie należy porównywać bezpośrednio z wynikami wspólnej próby.
 
-**Dodatkowy test kroczący dla Polski:** dla każdego roku bazowego model bez relacji kosztu estymowano do tego roku i prognozowano kolejny rok. W wariancie kalibrowanym do prognozy logitowej dodawano resztę z ostatniego roku bazowego.
+**Dodatkowy test kroczący dla Polski:** dla każdego roku bazowego model bez relacji kosztu (na próbie wspólnej, czyli obserwacjach z kompletną relacją kosztu) estymowano do tego roku i prognozowano kolejny rok; wyniki zapisano w `test_kroczacy_polska.csv` (skrypt `kontrole_odpornosci_i_wrazliwosci.py`). W wariancie kalibrowanym do prognozy logitowej dodawano resztę z ostatniego roku bazowego.
 
 | Rok bazowy → testowy | Rzeczywisty udział | Bez korekty | Z korektą reszty |
 |---------------------|------------------:|------------:|-----------------:|
@@ -244,6 +244,20 @@ Na wspólnej próbie wariant bez kosztu uzyskał nieco lepsze metryki testowe. W
 | 2024 → 2025 | 12,96% | 9,21% | 7,49% |
 
 MAE/RMSE wyniosły 2,22/2,62 p.p. bez korekty oraz 3,06/3,60 p.p. z korektą. Test zawiera tylko trzy prognozy jednoroczne, dlatego ma charakter diagnostyczny, a nie rozstrzygający. Ponieważ korekta nie poprawiła wyniku, prognozę 2026–2040 pozostawiono niekorygowaną; obserwację z 2025 r. pokazuje się osobno.
+
+**Odporność wybranego modelu scenariuszowego.** Poprzedni test odporności (`test_odpornosc_modelu_ev.csv`) dotyczy modelu z relacją kosztu, którego próba nie zawiera Norwegii, dlatego wariant „bez Norwegii” jest w nim identyczny z pełną próbą. Odporność wybranego modelu (171 obserwacji, 30 państw) sprawdzono osobno, wyłączając kolejno państwa o wysokiej adopcji EV i przeliczając prognozę dla Polski na 2040 r. przy tych samych ścieżkach wejściowych.
+
+| Wyłączone państwo | Współczynnik ln(1+L) | 2040 ostrożny | 2040 bazowy | 2040 przyspieszony |
+|---|---:|---:|---:|---:|
+| brak (pełna próba) | 0,5062 | 30,8% | 38,4% | 46,8% |
+| Norwegia | 0,4679 | 32,0% | 40,5% | 50,1% |
+| Holandia | 0,5089 | 30,5% | 37,9% | 46,2% |
+| Dania | 0,5023 | 30,4% | 37,8% | 46,2% |
+| Szwecja | 0,5070 | 30,7% | 38,3% | 46,7% |
+| Finlandia | 0,5006 | 30,4% | 37,9% | 46,2% |
+| Luksemburg | 0,5126 | 30,6% | 38,0% | 46,3% |
+
+Współczynnik infrastruktury pozostaje dodatni po wyłączeniu każdego z państw, a prognoza 2040 zmienia się najbardziej po wyłączeniu Norwegii (o 1,2–3,3 p.p. w górę). Wyniki: `wyniki/wyniki_modelu/test_odpornosc_modelu_scenariuszowego.csv`.
 
 
 ---
@@ -318,6 +332,8 @@ Wartość za 2025 r. (23 498 373) jest zatem oszacowaniem, nie obserwacją GUS. 
 | 2040 | 35,02 mln | 961 009 |
 
 W tej metodzie nie odejmuje się samochodów wycofanych z eksploatacji, więc długookresowy stan floty może być zawyżony.
+
+Konsekwencją liniowego trendu jest wzrost rocznych rejestracji z 547 tys. (2025) do 961 tys. (2040). Flota 35,0 mln odpowiadałaby wtedy ok. 959 samochodom na 1000 mieszkańców przy ludności Polski z 2025 r. (36,5 mln); w 2024 r. było to 629 przy tej samej ludności. Wynik dla floty całkowitej jest więc górnym oszacowaniem. Założenie to podnosi także flotę EV, ponieważ nowe EV są iloczynem $\widehat{R}_t$ i udziału EV. Przy stałych rejestracjach na poziomie 2025 r. (547 tys.) flota EV w 2040 r. wynosi 2,10 / 2,46 / 2,85 mln (ostrożny / bazowy / przyspieszony) zamiast 2,96 / 3,50 / 4,09 mln, a energia 6,2 / 7,3 / 8,5 TWh zamiast 8,8 / 10,4 / 12,2 TWh. Wyniki: `wyniki/wyniki_modelu/wrazliwosc_floty_ev_na_rejestracje.csv` (skrypt `kontrole_odpornosci_i_wrazliwosci.py`).
 
 ### 8.2 Liczba EV we flocie
 Stan początkowy EV w 2025 r. wynosi 202 955 pojazdów (BEV+PHEV). Dla każdego scenariusza $s$ nowe EV w roku $t$ oblicza się jako:

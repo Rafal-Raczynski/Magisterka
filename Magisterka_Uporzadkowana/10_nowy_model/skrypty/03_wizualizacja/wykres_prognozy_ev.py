@@ -16,7 +16,7 @@ PLIK_WYKRESU_ZMIENNYCH = KATALOG_WYKRESOW / "wykres_zmiennych_prognozy_ev_2026_2
 
 
 def main() -> None:
-        KATALOG_WYKRESOW.mkdir(parents=True, exist_ok=True)
+    KATALOG_WYKRESOW.mkdir(parents=True, exist_ok=True)
     historia = pd.read_csv(PLIK_HISTORII)
     historia = historia[historia["panstwo"] == "Polska"].sort_values("rok")
     panel = pd.read_csv(PLIK_PANELU)

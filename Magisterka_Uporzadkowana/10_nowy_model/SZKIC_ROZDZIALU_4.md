@@ -138,11 +138,16 @@ Opisac podzial:
 Podkreslic, ze jest to ograniczona walidacja czasowa, a test obejmuje tylko dwa lata.
 
 ### 4.4.3. Test odpornosci
-Opisac usuwanie wybranych krajow o wysokiej adopcji EV jako kontrole wplywu liderow rynku.
+Opisac usuwanie wybranych krajow o wysokiej adopcji EV jako kontrole wplywu liderow rynku. **Uwaga:** plik `test_odpornosc_modelu_ev.csv` dotyczy modelu z relacja kosztu, w ktorego probie nie ma Norwegii, wiec wiersz `bez_Norwegia` jest identyczny z pelna proba i nic nie testuje. Do rozdzialu uzyc `test_odpornosc_modelu_scenariuszowego.csv` (skrypt `kontrole_odpornosci_i_wrazliwosci.py`), ktory wylacza kolejno liderow z probe wybranego modelu scenariuszowego.
+
+Wynik (udzial EV w 2040 r.; ostrozny / bazowy / przyspieszony):
+- pelna proba: 30,8% / 38,4% / 46,8%; wspolczynnik przy ln(1+L) = 0,5062,
+- bez Norwegii: 32,0% / 40,5% / 50,1%; wspolczynnik 0,4679 (najwiekszy wplyw),
+- bez Holandii, Danii, Szwecji, Finlandii lub Luksemburga: zmiana prognozy 2040 o co najwyzej 0,7 p.p. wzgledem pelnej proby; wspolczynnik 0,50-0,51.
 
 Wniosek:
-- wyniki pozostaja dodatnie po usunieciu wybranych panstw,
-- infrastruktura pozostaje istotnym predyktorem,
+- wspolczynnik infrastruktury pozostaje dodatni po usunieciu kazdego z lidera,
+- najwiekszy wplyw ma Norwegia (prognoza rosnie o 1,2-3,3 p.p.),
 - nie oznacza to pelnej odpornosci modelu na wszystkie zmiany prob.
 
 ### 4.4.4. Uzasadnienie wyboru modelu
@@ -231,11 +236,13 @@ Podkreslic, ze punktem startowym jest 202 955 EV w 2025 r.
 | Bazowy | 0,775 mln | 1,881 mln | 3,502 mln |
 | Przyspieszony | 0,838 mln | 2,132 mln | 4,093 mln |
 
-### 4.6.4. Ograniczenie dotyczace wycofan
+### 4.6.4. Ograniczenie dotyczace wycofan i zalozenia o rejestracjach
 Jasno napisac, ze:
 - model nie odejmuje samochodow wycofanych z eksploatacji,
 - dotyczy to floty calkowitej i floty EV,
-- wyniki do 2040 r. sa uproszczona projekcja i moga byc zawyzone.
+- wyniki do 2040 r. sa uproszczona projekcja i moga byc zawyzone,
+- nowe rejestracje to liniowy trend z lat 2020-2024: rosna z 547 tys. (2025) do 961 tys. (2040), a flota calkowita 35,0 mln to ok. 959 aut na 1000 mieszkancow (2024: 629 przy tej samej ludnosci); to gorne oszacowanie,
+- przy stalych rejestracjach na poziomie 2025 r. flota EV w 2040 r. wynosi 2,10 / 2,46 / 2,85 mln (zamiast 2,96 / 3,50 / 4,09 mln), a energia 6,2 / 7,3 / 8,5 TWh (zamiast 8,8 / 10,4 / 12,2 TWh); zrodlo: `wrazliwosc_floty_ev_na_rejestracje.csv`.
 
 ---
 
@@ -279,7 +286,7 @@ Podsumowac:
 Wymienic:
 1. ograniczona dlugosc szeregu danych o ladowarkach,
 2. walidacja testowa obejmujaca lata 2024-2025,
-3. brak modelowania wycofan pojazdow,
+3. brak modelowania wycofan pojazdow oraz liniowy trend nowych rejestracji (patrz 4.6.4),
 4. laczne traktowanie BEV i PHEV,
 5. brak jawnego modelowania regulacji UE,
 6. brak przedzialow predykcji i prawdopodobienstw scenariuszy,

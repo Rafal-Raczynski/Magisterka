@@ -42,46 +42,45 @@ W analizie rozróżniono okres walidacji historycznej, końcowe dopasowanie mode
 
 | Dane | Źródło | Pokrycie | Częstotliwość | Status |
 |------|--------|---------|--------------|--------|
-| **EV% w nowych rejestracjach** | AF Observatory (Associação para o Desenvolvimento da Mobilidade Elétrica) | 27 krajów europejskich | Roczna | Rzeczywiste 2020–2025 |
-| **Liczba ładowarek (AC + DC)** | AF Observatory, ACEA, Komisja Europejska | 27 krajów | Roczna | Rzeczywiste 2020–2025 |
-| **PKB per capita (PPS)** | Eurostat (European Commission) | 27 krajów | Roczna | Szacunkowe dla 2024–2025, rzeczywiste 2020–2023 |
-| **Ceny paliw i energii** | Bloomberg, PZPM (Polska Związek Producentów Samochodów), AF Observatory | 27 krajów | Średnie roczne | Rzeczywiste 2020–2025 |
+| **EV% w nowych rejestracjach** | European Alternative Fuels Observatory (EAFO), eksporty BEV i PHEV | 30 państw w próbie scenariuszowej (171 obserwacji) | Roczna | 2020–2025 |
+| **Liczba ładowarek (AC + DC)** | EAFO, liczba punktów na koniec roku (Q4); przeliczenie na 100 tys. mieszkańców z użyciem ludności Eurostatu (`tps00001`) | 30 państw w próbie scenariuszowej | Roczna | 2020–2025 |
+| **PKB per capita (PPS)** | Eurostat, `nama_10_pc`: PKB per capita w cenach bieżących, PPS (EU27 od 2020) | 31 państw | Roczna | 2008–2025; dane za 2025 r. wstępne (flaga „p”), m.in. dla Polski |
+| **Ceny paliw i energii** | Eurostat `nrg_pc_204` (energia elektryczna dla gospodarstw domowych, pasmo 2 500–4 999 kWh, z podatkami); biuletyn olejowy UE (benzyna Euro 95, ceny z podatkami) | 31 państw | Średnie roczne | 2008–2025; używane wyłącznie w modelach porównawczych |
 | **Flota samochodów (Polska)** | GUS (Główny Urząd Statystyczny) | Polska | Roczna | 1999–2024 |
 
 #### 4.1.3.2 Zmienne kluczowe — zakresy i jednostki
 
+Zakresy dotyczą próby scenariuszowej (171 obserwacji, 2020–2025).
+
 **Zmienna zależna:**
 - **EV% w nowych rejestracjach** (procent elektrycznych vs wszystkich nowych aut)
-  - Zakres (2020–2025): 0.5% do 88.3%
-  - Polska 2025: 12.96%
-  - Średnia europejska 2025: ~23%
-  - Transformacja: logit (szczegóły w sekcji 4.2.2)
+  - Zakres: 0,17% do 97,35% (Norwegia, 2025)
+  - Polska 2025: 12,96%
+  - Państwa panelu w 2025 r. (n = 29): mediana 20,1%, średnia nieważona 30,8%
+  - Transformacja: logit (szczegóły w sekcji 4.3)
 
 **Zmienne niezależne:**
-- **PKB per capita (PPS, EUR):** 8,500–99,500 EUR (cross-country variation)
-  - Polska 2025: ~33,816 EUR (powyżej średniej UE10 poniżej średniej UE27)
-  - Wzrost Polska 1999–2025: +145% (z ~13,500)
+- **PKB per capita (PPS):** 17 473–99 621 PPS
+  - Polska 2025: 33 816,5 PPS (dane wstępne); 2020: 23 916,5 PPS (+41%)
   
-- **Relacja ceny EV/paliwo (TCO ratio):** 0.11–2.10 (bezdymensjonalna)
-  - Polska 2025: 0.483 (EV droższy, koszty paliwa niższe niż średnia UE)
-  - Niska wartość = EV tansze, wysoka = paliwo tansze
+- **Relacja kosztu EV do benzyny** (koszt 100 km na prąd przy 18 kWh / koszt 100 km na benzynie przy 7 l; koszty eksploatacji, nie pełne TCO): 0,109–0,642
+  - Polska 2025: 0,483, czyli przejechanie 100 km na prąd kosztuje ok. 48% kosztu na benzynie (EV tańszy w eksploatacji)
+  - Wartość poniżej 1 oznacza, że EV jest tańszy w eksploatacji; wartość rośnie, gdy prąd drożeje względem benzyny
+  - Zmienna używana tylko w modelach porównawczych
   
-- **Ładowarki na 100k mieszkańców:** 2–840 (szt./100k)
-  - Polska 2025: ~40 ładowarek/100k (poniżej średniej UE ~120)
-  - Dania 2025: ~840 (lider europejski)
-  - Wzrost 2020→2025: +850% (z ~4.7 na ~40)
+- **Ładowarki na 100 tys. mieszkańców:** 1,6–1 124,1 (Holandia, 2025)
+  - Polska 2025: 39,8 (mediana państw w 2025 r.: 119)
+  - Dania 2025: 840
+  - Wzrost Polski 2020→2025: +852% (z 4,2 do 39,8)
 
 #### 4.1.3.3 Jakość i kompletność danych
 
-**Dane treningowe (2020–2023):**
-- ✓ Kompletność: 96–99% dla wszystkich zmiennych po drop NA
-- ⚠️ Polska 2020–2021: ładowarki szacunkowe (mniej dokładne)
-- ✓ Weryfikacja krzyżowa: zakresy zgodne z ACEA i IEA
-
-**Dane testowe (2024–2025):**
-- ✓ Rzeczywiste dla EV%, PKB, ładowarek
-- ⚠️ Anomalia 2024 w Polsce: EV% spadł z 6.34% (2023) na 5.70% (2024) — lokalny szok (wyjaśnienie w 4.5.3)
-- ✓ 2025: ostatni dostępny rok pełnych danych panelowych
+- Panel ładowarek: 198 obserwacji (33 państwa × 2020–2025), z czego 8 bez wartości.
+- Relacja kosztu: brak wartości dla 60 z 554 obserwacji (brak ceny paliw). Norwegii nie ma w próbach z relacją kosztu, dlatego występuje tylko w wariancie scenariuszowym.
+- Polska ma komplet danych wszystkich zmiennych w latach 2020–2025.
+- PKB za 2025 r. jest wstępny (flaga „p” Eurostatu); to wartość wyjściowa wszystkich ścieżek PKB w scenariuszach.
+- Anomalia 2024 w Polsce: EV% spadł z 6,34% (2023) na 5,70% (2024), po czym w 2025 r. wzrósł do 12,96%.
+- 2025 jest ostatnim rokiem danych panelowych.
 
 **Dane prognostyczne (2026–2040):**
 - PKB: trzy liniowe trendy historyczne zakotwiczone w wartości Polski z 2025 r.
@@ -173,7 +172,7 @@ W 2040 r. ścieżki wejściowe osiągają odpowiednio: PKB 49 942 / 55 728 / 62 
 
 Prognozowanych udziałów BEV+PHEV nie należy interpretować jako ścieżki zgodnej z celami regulacyjnymi ani jako najbardziej prawdopodobnego wariantu rynku. Są to wyniki warunkowe względem historycznych zależności i przyjętych trendów wejściowych; nie modelują bezpośrednio reakcji rynku ani producentów na regulacje.
 
-W dodatkowym teście kroczącym dla Polski porównano trzy jednoroczne prognozy (2023–2025). Wariant bez korekty reszty uzyskał MAE 2,22 p.p. i RMSE 2,62 p.p., a wariant z korektą odpowiednio 3,06 p.p. i 3,60 p.p. Ze względu na małą liczbę testowanych prognoz wynik ma charakter diagnostyczny, nie rozstrzygający; nie stanowi dowodu, że korekta zawsze pogarsza prognozy.
+W dodatkowym teście kroczącym dla Polski (próba wspólna, model bez relacji kosztu; `test_kroczacy_polska.csv`) porównano trzy jednoroczne prognozy (2023–2025). Wariant bez korekty reszty uzyskał MAE 2,22 p.p. i RMSE 2,62 p.p., a wariant z korektą odpowiednio 3,06 p.p. i 3,60 p.p. Ze względu na małą liczbę testowanych prognoz wynik ma charakter diagnostyczny, nie rozstrzygający; nie stanowi dowodu, że korekta zawsze pogarsza prognozy.
 
 ### 4.4 Zakres prognozy i ograniczenia
 
@@ -204,7 +203,8 @@ Końcowe wyniki można odtworzyć z trzech głównych skryptów. Najpierw skrypt
 
 W analizie wykorzystano następujące główne pliki wynikowe: tabelę udziału EV `prognoza_scenariusze_wejsciowe_ev_2026_2040.csv`, tabelę całkowitej floty `prognoza_calkowitej_flota_samochodow_2025_2040.csv` oraz tabelę floty EV i energii `prognoza_scenariusze_wejsciowe_flota_energia_ev_2025_2040.csv`. Modele z relacją kosztu, walidacja historyczna oraz test odporności pełnią funkcję porównawczą i kontrolną; nie są podstawą końcowej ścieżki scenariuszowej.
 
-Warianty wejściowe są deterministycznymi założeniami analizy wrażliwości. Nie obejmują przedziałów predykcji ani oszacowanych prawdopodobieństw. Model panelowy kontroluje stałe różnice między państwami, lecz nie identyfikuje samodzielnie efektów przyczynowych. Relacja kosztu była testowana, ale w modelu rozszerzonym jej współczynnik nie był istotny statystycznie; pominięcie jej w scenariuszowym równaniu należy traktować jako decyzję specyfikacyjną, a nie dowód braku znaczenia kosztów.
 Warianty wejściowe są deterministycznymi założeniami analizy wrażliwości. Nie obejmują przedziałów predykcji ani oszacowanych prawdopodobieństw. Model panelowy kontroluje stałe różnice między państwami, lecz nie identyfikuje samodzielnie efektów przyczynowych. Relacja kosztu była testowana, ale w modelu rozszerzonym jej współczynnik nie był istotny statystycznie; pominięcie jej w scenariuszowym równaniu należy traktować jako decyzję specyfikacyjną, a nie dowód braku znaczenia kosztów. Flota całkowita jest ekstrapolowana bez modelowania wycofań aut, a liczba EV we flocie jest kumulowana bez odejmowania wycofań EV; wyniki długookresowe należy interpretować jako uproszczone projekcje warunkowe.
+
+Liczba nowych rejestracji jest ekstrapolowana liniowo z lat 2020–2024 (547 tys. w 2025 r., 961 tys. w 2040 r.), co przy braku wycofań daje flotę całkowitą odpowiadającą ok. 959 samochodom na 1000 mieszkańców w 2040 r. (629 w 2024 r., przy ludności z 2025 r.). Założenie to zawyża również flotę EV: przy stałych rejestracjach na poziomie 2025 r. wynosiłaby ona w 2040 r. 2,10 / 2,46 / 2,85 mln (ostrożny / bazowy / przyspieszony) zamiast 2,96 / 3,50 / 4,09 mln, a roczna energia 6,2 / 7,3 / 8,5 TWh zamiast 8,8 / 10,4 / 12,2 TWh (`wrazliwosc_floty_ev_na_rejestracje.csv`).
 
 Wartości R² obu modeli nie stanowią bezpośrednio porównywalnego testu przewagi jednego wariantu, ponieważ modele oszacowano na różnych okresach i liczbach obserwacji. Do porównania predykcyjnego służą wyniki walidacji historycznej, w której oba warianty oceniono na wydzielonych obserwacjach z lat 2024–2025.
