@@ -16,6 +16,7 @@ PLIK_FLOTY_EV = KATALOG_WYNIKOW / "prognoza_scenariusze_wejsciowe_flota_energia_
 PLIK_ODPORNOSCI = KATALOG_WYNIKOW / "test_odpornosc_modelu_scenariuszowego.csv"
 PLIK_WRAZLIWOSCI = KATALOG_WYNIKOW / "wrazliwosc_floty_ev_na_rejestracje.csv"
 PLIK_KROCZACEGO = KATALOG_WYNIKOW / "test_kroczacy_polska.csv"
+PLIK_R2 = KATALOG_WYNIKOW / "rozklad_r2_modelu_scenariuszowego.csv"
 SKRYPT_SCENARIUSZY = Path(__file__).resolve().parent / "prognozuj_scenariusze_wejsciowe_ev.py"
 LIDERZY = ["Norwegia", "Holandia", "Dania", "Szwecja", "Finlandia", "Luksemburg"]
 
@@ -73,6 +74,33 @@ def test_kroczacy_polska(panel: pd.DataFrame) -> pd.DataFrame:
             }
         )
     return pd.DataFrame(rekordy)
+
+
+def rozklad_r2(panel: pd.DataFrame) -> pd.DataFrame:
+    def r2(y: np.ndarray, x: np.ndarray) -> float:
+        reszty = y - x @ np.linalg.lstsq(x, y, rcond=None)[0]
+        return 1 - float(reszty @ reszty) / float(((y - y.mean()) ** 2).sum())
+
+    panstwa = sorted(panel["panstwo"].unique())
+    x = scenariusze.macierz_modelu(panel, panstwa).to_numpy()
+    y = panel["logit_ev"].to_numpy()
+    kolumny_efektow = [0, *range(3, x.shape[1])]
+    zmienne = ["pkb_per_capita_pps", "log_punkty_ladowania_na_100_tys_mieszkancow"]
+    grupy = panel.groupby("panstwo")
+    y_within = (panel["logit_ev"] - grupy["logit_ev"].transform("mean")).to_numpy()
+    x_within = np.column_stack(
+        [(panel[z] - grupy[z].transform("mean")).to_numpy() for z in zmienne]
+    )
+    wartosci = {
+        "obserwacje": len(panel),
+        "panstwa": len(panstwa),
+        "r2_pelny_model": r2(y, x),
+        "r2_tylko_efekty_panstw": r2(y, x[:, kolumny_efektow]),
+        "r2_tylko_pkb_i_ladowarki": r2(y, x[:, :3]),
+        "r2_within": r2(y_within, x_within),
+        "korelacja_pkb_ln_ladowarki": float(panel[zmienne[0]].corr(panel[zmienne[1]])),
+    }
+    return pd.DataFrame({"miara": list(wartosci), "wartosc": list(wartosci.values())})
 
 
 def main() -> None:
@@ -163,6 +191,10 @@ def main() -> None:
             f"RMSE = {np.sqrt((blad ** 2).mean()):.2f} p.p."
         )
     print(kroczacy.round(2).to_string(index=False))
+
+    r2_rozklad = rozklad_r2(panel)
+    r2_rozklad.to_csv(PLIK_R2, index=False, encoding="utf-8-sig")
+    print(r2_rozklad.round(4).to_string(index=False))
 
     print(pd.DataFrame(wiersze).round(4).to_string(index=False))
     print(pd.DataFrame(rekordy).round(3).to_string(index=False))
