@@ -2,22 +2,26 @@
 
 ## 4.4.1 Wyniki estymacji
 
-Tabela 4.4 przedstawia wyniki estymacji trzech wariantów modelu. Współczynnik przy PKB podano w przeliczeniu na 1 000 PPS, a przy punktach ładowania przy zmiennej $\ln(1+L)$. Wszystkie współczynniki dotyczą logitu udziału EV, więc znak informuje o kierunku zależności, a siłę wpływu najłatwiej ocenić w skali szans, czyli stosunku udziału EV do udziału pozostałych napędów, $p/(1-p)$.
+Tabela 4.4 przedstawia wyniki estymacji trzech wariantów modelu. Pod każdym współczynnikiem podano jego wartość p, która pokazuje, czy zmienna jest istotna statystycznie (wyjaśnienie poniżej tabeli). Współczynnik przy PKB podano w przeliczeniu na 1 000 PPS, a przy punktach ładowania przy zmiennej $\ln(1+L)$. Przeliczenie na 1 000 PPS zmienia wyłącznie jednostkę: w skali 1 PPS współczynnik w modelu scenariuszowym wynosi 0,0000378 i byłby w tabeli nieczytelny, a 1 000 PPS jest wielkością tego samego rzędu co roczny przyrost PKB per capita w Polsce w scenariuszach (od 1 075 do 1 905 PPS). Wszystkie współczynniki dotyczą logitu udziału EV, więc znak informuje o kierunku zależności, a siłę wpływu najłatwiej ocenić w skali szans, czyli stosunku udziału EV do udziału pozostałych napędów, $p/(1-p)$.
 
 **Tabela 4.4.** Wyniki estymacji modeli
 
 | Zmienna | Podstawowy | Rozszerzony | Scenariuszowy |
 |---|---|---|---|
-| Stała | −20,276*** (3,000) | −5,947*** (0,395) | −5,655*** (0,441) |
-| PKB per capita (na 1 000 PPS) | 0,354*** (0,097) | 0,052*** (0,008) | 0,038*** (0,008) |
+| Stała | −20,276 (3,000) | −5,947 (0,395) | −5,655 (0,441) |
+| wartość p | < 0,001 | < 0,001 | < 0,001 |
+| PKB per capita (na 1 000 PPS) | 0,354 (0,097) | 0,052 (0,008) | 0,038 (0,008) |
+| wartość p | < 0,001 | < 0,001 | < 0,001 |
 | Relacja kosztu K | 6,363 (4,504) | 0,319 (0,504) | – |
-| ln(1 + L) | – | 0,418*** (0,052) | 0,506*** (0,070) |
+| wartość p | 0,158 | 0,527 | – |
+| ln(1 + L) | – | 0,418 (0,052) | 0,506 (0,070) |
+| wartość p | – | < 0,001 | < 0,001 |
 | Obserwacje | 431 | 154 | 171 |
 | Państwa | 28 | 27 | 30 |
 | Okres | 2009–2025 | 2020–2025 | 2020–2025 |
 | R² | 0,569 | 0,954 | 0,940 |
 
-Zmienna objaśniana: logit udziału EV w nowych rejestracjach. W nawiasach podano błędy standardowe klastrowane według państwa. \*\*\* oznacza istotność na poziomie 1% (p < 0,01), a brak gwiazdek brak istotności na poziomie 5%. Źródło: obliczenia własne.
+Zmienna objaśniana: logit udziału EV w nowych rejestracjach. W nawiasach podano błędy standardowe klastrowane według państwa. Współczynnik jest istotny statystycznie na poziomie 5%, gdy jego wartość p jest mniejsza niż 0,05. Źródło: obliczenia własne.
 
 We wszystkich modelach współczynnik przy PKB jest dodatni i istotny: zamożniejsze państwa mają wyższy udział EV w rejestracjach. W modelach z infrastrukturą dodatni i istotny jest także współczynnik przy $\ln(1+L)$. W modelu scenariuszowym wzrost PKB o 1 000 PPS zwiększa logit o 0,038, czyli szanse na wybór EV rosną około 1,04 razy. Podwojenie liczby punktów ładowania zwiększa logit o około 0,35 ($0{,}506\cdot\ln 2$), a szanse rosną około 1,4 razy. Wyraźnie większy współczynnik przy PKB w modelu podstawowym (0,354) może wynikać z braku w nim infrastruktury, która jest skorelowana z zamożnością (korelacja PKB z $\ln(1+L)$ w próbie scenariuszowej wynosi 0,61), oraz z innej, dłuższej próby. Ta korelacja oznacza też, że wpływu obu zmiennych nie da się w pełni rozdzielić. Zależności opisane przez model są warunkowe: infrastruktura i adopcja rosną razem, więc nie wynika z nich, że rozbudowa sieci sama zwiększa udział EV.
 
