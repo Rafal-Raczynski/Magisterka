@@ -1,7 +1,7 @@
 """Wykres do sekcji 4.2 (Rys. 4.3): flota samochodów osobowych w Polsce wg GUS, 1999-2024.
 
-Uruchomienie:  .venv\\Scripts\\python.exe rys_4_3_flota_gus.py
-Wynik:         Rys_4_3_flota_gus.png (w tym samym folderze co skrypt)
+Uruchomienie:  .venv\\Scripts\\python.exe Rozdzial_4\\kod_rysunkow\\rys_4_3_flota_gus.py
+Wynik:         Rozdzial_4\\rysunki\\Rys_4_3_flota_gus.png
 """
 from pathlib import Path
 
@@ -11,12 +11,12 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 
-KATALOG = Path(__file__).resolve().parent
+KATALOG = Path(__file__).resolve().parents[2]
 GUS = (
     KATALOG / "Magisterka_Uporzadkowana" / "10_nowy_model" / "dane_surowe"
     / "rejestracje_i_flota" / "TRAN_1733_CTAB_20260913121634.csv"
 )
-WYJSCIE = KATALOG / "Rys_4_3_flota_gus.png"
+WYJSCIE = KATALOG / "Rozdzial_4" / "rysunki" / "Rys_4_3_flota_gus.png"
 SZARY, POMARANCZ = "#475569", "#d97706"
 
 

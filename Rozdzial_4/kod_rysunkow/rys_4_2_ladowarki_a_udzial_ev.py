@@ -1,7 +1,7 @@
 """Wykres do sekcji 4.2 (Rys. 4.2): ładowarki a udział EV w 2025 r.
 
-Uruchomienie:  .venv\\Scripts\\python.exe rys_4_2_ladowarki_a_udzial_ev.py
-Wynik:         Rys_4_2_ladowarki_a_udzial_ev.png (w tym samym folderze co skrypt)
+Uruchomienie:  .venv\\Scripts\\python.exe Rozdzial_4\\kod_rysunkow\\rys_4_2_ladowarki_a_udzial_ev.py
+Wynik:         Rozdzial_4\\rysunki\\Rys_4_2_ladowarki_a_udzial_ev.png
 
 Dane: panel analityczny rozszerzony (jeden punkt = jedno państwo, rok 2025).
 Aby podpisać inne państwa, edytuj listę PODPISY.
@@ -14,7 +14,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 
-KATALOG = Path(__file__).resolve().parent
+KATALOG = Path(__file__).resolve().parents[2]
 PANEL = (
     KATALOG
     / "Magisterka_Uporzadkowana"
@@ -23,7 +23,7 @@ PANEL = (
     / "panele_analityczne"
     / "panel_analityczny_rozszerzony.csv"
 )
-WYJSCIE = KATALOG / "Rys_4_2_ladowarki_a_udzial_ev.png"
+WYJSCIE = KATALOG / "Rozdzial_4" / "rysunki" / "Rys_4_2_ladowarki_a_udzial_ev.png"
 ROK = 2025
 PODPISY = ["Norwegia", "Holandia", "Dania", "Niemcy", "Malta"]
 KOLUMNY = [

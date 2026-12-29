@@ -1,7 +1,7 @@
 """Schemat obliczeń do rozdziału 4 (Rys. 4.1).
 
-Uruchomienie:  .venv\\Scripts\\python.exe rys_4_1_schemat_obliczen.py
-Wynik:         Rys_4_1_schemat_obliczen.png (w tym samym folderze co skrypt)
+Uruchomienie:  .venv\\Scripts\\python.exe Rozdzial_4\\kod_rysunkow\\rys_4_1_schemat_obliczen.py
+Wynik:         Rozdzial_4\\rysunki\\Rys_4_1_schemat_obliczen.png
 
 Aby zmienić schemat, edytuj listę ETAPY poniżej: (tytuł, podtytuł, kolor).
 Podtytuł może być pustym tekstem "".
@@ -14,7 +14,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 
-WYJSCIE = Path(__file__).resolve().parent / "Rys_4_1_schemat_obliczen.png"
+WYJSCIE = Path(__file__).resolve().parents[1] / "rysunki" / "Rys_4_1_schemat_obliczen.png"
 
 # Kolory: (tło, obramowanie)
 NIEBIESKI = ("#dbeafe", "#1d4ed8")

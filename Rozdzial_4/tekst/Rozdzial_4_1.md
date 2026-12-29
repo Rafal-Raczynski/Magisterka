@@ -6,6 +6,6 @@ W całym rozdziale przez pojazdy elektryczne (EV) rozumie się łącznie samocho
 
 Wyniki rozdziału mają charakter trendowej analizy wrażliwości, a nie przewidywania tego, co na pewno się wydarzy. Pokazują, jak mógłby wyglądać rynek, gdyby zależności widoczne w danych historycznych utrzymały się w kolejnych latach. Dlatego scenariuszom nie przypisano prawdopodobieństw ani przedziałów predykcji. Nie przeliczano również celów regulacyjnych Unii Europejskiej na udział EV w rejestracjach. Dotyczą one średnich emisji CO₂ nowych samochodów w flotach producentów, a nie bezpośrednio udziału pojazdów elektrycznych w Polsce, więc regulacje potraktowano jako tło do interpretacji wyników, a nie element modelu.
 
-![Rys. 4.1 Schemat obliczeń](Rys_4_1_schemat_obliczen.png)
+![Rys. 4.1 Schemat obliczeń](../rysunki/Rys_4_1_schemat_obliczen.png)
 
 *Rys. 4.1. Schemat obliczeń w modelu prognostycznym. Opracowanie własne.*

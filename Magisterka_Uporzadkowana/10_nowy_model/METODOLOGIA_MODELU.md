@@ -333,10 +333,10 @@ Wartość za 2025 r. (23 498 373) jest zatem oszacowaniem, nie obserwacją GUS. 
 
 W tej metodzie nie odejmuje się samochodów wycofanych z eksploatacji, więc długookresowy stan floty może być zawyżony.
 
-Konsekwencją liniowego trendu jest wzrost rocznych rejestracji z 547 tys. (2025) do 961 tys. (2040). Flota 35,0 mln odpowiadałaby wtedy ok. 959 samochodom na 1000 mieszkańców przy ludności Polski z 2025 r. (36,5 mln); w 2024 r. było to 629 przy tej samej ludności. Wynik dla floty całkowitej jest więc górnym oszacowaniem. Założenie to podnosi także flotę EV, ponieważ nowe EV są iloczynem $\widehat{R}_t$ i udziału EV. Przy stałych rejestracjach na poziomie 2025 r. (547 tys.) flota EV w 2040 r. wynosi 2,10 / 2,46 / 2,85 mln (ostrożny / bazowy / przyspieszony) zamiast 2,96 / 3,50 / 4,09 mln, a energia 6,2 / 7,3 / 8,5 TWh zamiast 8,8 / 10,4 / 12,2 TWh. Wyniki: `wyniki/wyniki_modelu/wrazliwosc_floty_ev_na_rejestracje.csv` (skrypt `kontrole_odpornosci_i_wrazliwosci.py`).
+Konsekwencją liniowego trendu jest wzrost rocznych rejestracji z 547 tys. (2025) do 961 tys. (2040). Flota 35,0 mln odpowiadałaby wtedy ok. 959 samochodom na 1000 mieszkańców przy ludności Polski z 2025 r. (36,5 mln); w 2024 r. było to 629 przy tej samej ludności. Wynik dla floty całkowitej jest więc górnym oszacowaniem. Założenie to podnosi także flotę EV, ponieważ nowe EV są iloczynem $\widehat{R}_t$ i udziału EV. Przy stałych rejestracjach na poziomie 2025 r. (547 tys.) flota EV w 2040 r. wynosi 2,13 / 2,49 / 2,88 mln (ostrożny / bazowy / przyspieszony) zamiast 3,00 / 3,53 / 4,13 mln, a energia 6,3 / 7,4 / 8,5 TWh zamiast 8,9 / 10,5 / 12,3 TWh. Wyniki: `wyniki/wyniki_modelu/wrazliwosc_floty_ev_na_rejestracje.csv` (skrypt `kontrole_odpornosci_i_wrazliwosci.py`).
 
 ### 8.2 Liczba EV we flocie
-Stan początkowy EV w 2025 r. wynosi 202 955 pojazdów (BEV+PHEV). Dla każdego scenariusza $s$ nowe EV w roku $t$ oblicza się jako:
+Stan początkowy EV w 2025 r. wynosi 235 300 pojazdów (BEV+PHEV). Dla każdego scenariusza $s$ nowe EV w roku $t$ oblicza się jako:
 $$\widehat{N}^{\text{new}}_{EV,t,s}=\widehat{R}_t\cdot\frac{\widehat{p}_{t,s}}{100}.$$
 Następnie nowe EV są dodawane do stanu poprzedniego roku:
 $$\widehat{N}_{EV,2025,s}=202\,955,\qquad \widehat{N}_{EV,t,s}=\widehat{N}_{EV,t-1,s}+\widehat{N}^{\text{new}}_{EV,t,s}.$$
@@ -344,9 +344,9 @@ Obecna metoda nie odejmuje EV wycofywanych z eksploatacji. Prognoza całkowitej 
 
 | Scenariusz | 2030: EV / udział floty | 2035: EV / udział floty | 2040: EV / udział floty |
 |---|---:|---:|---:|
-| Ostrożny | 0,715 mln / 2,68% | 1,647 mln / 5,40% | 2,963 mln / 8,46% |
-| Bazowy | 0,775 mln / 2,91% | 1,881 mln / 6,17% | 3,502 mln / 10,00% |
-| Przyspieszony | 0,838 mln / 3,14% | 2,132 mln / 6,99% | 4,093 mln / 11,69% |
+| Ostrożny | 0,748 mln / 2,81% | 1,679 mln / 5,51% | 2,996 mln / 8,56% |
+| Bazowy | 0,808 mln / 3,03% | 1,913 mln / 6,27% | 3,535 mln / 10,09% |
+| Przyspieszony | 0,870 mln / 3,27% | 2,164 mln / 7,10% | 4,125 mln / 11,78% |
 
 ---
 
@@ -369,9 +369,9 @@ $$E_{t,s}=\frac{\widehat{N}_{EV,t,s}\cdot2\,970}{10^9}\text{ TWh/rok}.$$
 Szacowane roczne zużycie energii w wybranych latach wynosi:
 | Scenariusz | 2025 (baza) | 2030 | 2035 | 2040 |
 |---|---:|---:|---:|---:|
-| Ostrożny | 0,60 TWh | 2,12 TWh | 4,89 TWh | 8,80 TWh |
-| Bazowy | 0,60 TWh | 2,30 TWh | 5,59 TWh | 10,40 TWh |
-| Przyspieszony | 0,60 TWh | 2,49 TWh | 6,33 TWh | 12,16 TWh |
+| Ostrożny | 0,70 TWh | 2,22 TWh | 4,99 TWh | 8,90 TWh |
+| Bazowy | 0,70 TWh | 2,40 TWh | 5,68 TWh | 10,50 TWh |
+| Przyspieszony | 0,70 TWh | 2,58 TWh | 6,43 TWh | 12,25 TWh |
 
 Wartości oznaczają energię zużywaną w danym roku, a nie sumę energii za cały okres 2025–2040.
 
@@ -430,4 +430,4 @@ Główne tabele wynikowe to `prognoza_scenariusze_wejsciowe_ev_2026_2040.csv`, `
 5. Przeliczenie udziału EV na liczbę EV we flocie i roczne zapotrzebowanie energetyczne przy wspólnym stanie bazowym 2025.
 
 ### Główne wnioski:
-Warianty z ładowarkami uzyskały lepsze metryki testowe od modelu podstawowego w głównej walidacji. Na identycznej próbie wariant scenariuszowy bez relacji kosztu uzyskał nieco lepsze metryki niż wariant z kosztem, którego współczynnik nie był istotny statystycznie; wynik nie dowodzi braku wpływu kosztów. Aktualne scenariusze różnicują PKB i infrastrukturę, a nie dodają impulsu UE. Są analizą wrażliwości, nie rozkładem prawdopodobieństwa. Prognozowana flota EV wynosi 0,715–0,838 mln w 2030 r. i 2,963–4,093 mln w 2040 r.; wartości nie uwzględniają wycofywania pojazdów. Roczne zużycie energii w 2040 r. wynosi 8,80–12,16 TWh przy przyjętych założeniach jednostkowych.
+Warianty z ładowarkami uzyskały lepsze metryki testowe od modelu podstawowego w głównej walidacji. Na identycznej próbie wariant scenariuszowy bez relacji kosztu uzyskał nieco lepsze metryki niż wariant z kosztem, którego współczynnik nie był istotny statystycznie; wynik nie dowodzi braku wpływu kosztów. Aktualne scenariusze różnicują PKB i infrastrukturę, a nie dodają impulsu UE. Są analizą wrażliwości, nie rozkładem prawdopodobieństwa. Prognozowana flota EV wynosi 0,748–0,870 mln w 2030 r. i 2,996–4,125 mln w 2040 r.; wartości nie uwzględniają wycofywania pojazdów. Roczne zużycie energii w 2040 r. wynosi 8,90–12,25 TWh przy przyjętych założeniach jednostkowych.

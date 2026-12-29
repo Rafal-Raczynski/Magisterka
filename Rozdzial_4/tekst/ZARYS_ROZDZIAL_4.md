@@ -51,7 +51,7 @@ Tu jest miejsce na opis źródeł. Dla każdej zmiennej: definicja, jednostka, �
 
 ### 4.2.5 Dane do przeliczenia na flotę
 - Flota samochodów osobowych: GUS `TRAN_1733_...csv`, stan 2024 po korekcie CEPiK: 22 951 213; baza 2025: 23 498 373 (po dodaniu oszacowanych rejestracji)
-- Baza EV 2025: 202 955 pojazdów
+- Baza EV 2025: 235 300 pojazdów
 - **[WKLEJ: opis danych GUS i uzasadnienie korekty CEPiK]**
 
 ### 4.2.6 Przygotowanie danych i liczebność prób
@@ -137,15 +137,15 @@ Tu jest miejsce na opis źródeł. Dla każdej zmiennej: definicja, jednostka, �
 
 ## 4.6 Przeliczenie udziału EV na liczbę pojazdów
 - Prognoza floty całkowitej: F(t) = F(t−1) + R(t); **Tab. 4.8**: 2025: 23,50 mln; 2030: 26,65 mln; 2035: 30,49 mln; 2040: 35,02 mln (Rys. 4.4 `prognoza_calkowitej_flota_samochodow_2025_2040.png`)
-- Nowe EV: N_new(t) = R(t) · p(t)/100; flota EV: N(t) = N(t−1) + N_new(t), start 202 955 (2025)
+- Nowe EV: N_new(t) = R(t) · p(t)/100; flota EV: N(t) = N(t−1) + N_new(t), start 235 300 (2025)
 
 **Tab. 4.9 — flota EV:**
 
 | Scenariusz | 2030 | 2035 | 2040 |
 |---|---:|---:|---:|
-| Ostrożny | 0,715 mln | 1,647 mln | 2,963 mln |
-| Bazowy | 0,775 mln | 1,881 mln | 3,502 mln |
-| Przyspieszony | 0,838 mln | 2,132 mln | 4,093 mln |
+| Ostrożny | 0,748 mln | 1,679 mln | 2,996 mln |
+| Bazowy | 0,808 mln | 1,913 mln | 3,535 mln |
+| Przyspieszony | 0,870 mln | 2,164 mln | 4,125 mln |
 
 - Ograniczenie: brak wycofań pojazdów (flota całkowita i EV) — wyniki mogą być zawyżone
 - Ograniczenie: liniowy trend rejestracji 2020–2024 → 547 tys. (2025) → 961 tys. (2040); flota całkowita 35,0 mln to ok. 959 aut na 1000 mieszkańców (2024: 629, przy ludności z 2025 r.), więc to **górne oszacowanie**
@@ -153,9 +153,9 @@ Tu jest miejsce na opis źródeł. Dla każdej zmiennej: definicja, jednostka, �
 
 | Scenariusz | Trend liniowy (model) | Stałe rejestracje 2025 (547 tys.) | Stałe wg EAFO 2025 (598 tys.) |
 |---|---:|---:|---:|
-| Ostrożny | 2,96 mln / 8,8 TWh | 2,10 mln / 6,2 TWh | 2,27 mln / 6,8 TWh |
-| Bazowy | 3,50 mln / 10,4 TWh | 2,46 mln / 7,3 TWh | 2,66 mln / 7,9 TWh |
-| Przyspieszony | 4,09 mln / 12,2 TWh | 2,85 mln / 8,5 TWh | 3,09 mln / 9,2 TWh |
+| Ostrożny | 3,00 mln / 8,9 TWh | 2,13 mln / 6,3 TWh | 2,31 mln / 6,8 TWh |
+| Bazowy | 3,53 mln / 10,5 TWh | 2,49 mln / 7,4 TWh | 2,70 mln / 8,0 TWh |
+| Przyspieszony | 4,13 mln / 12,3 TWh | 2,88 mln / 8,5 TWh | 3,12 mln / 9,3 TWh |
 
 ## 4.7 Zapotrzebowanie na energię elektryczną
 - Założenia (`zalozenia_zuzycia_energii_ev.csv`): 15 000 km/rok, 18 kWh/100 km, **straty ładowania 10%** → **2 970 kWh/rok na EV**
@@ -166,16 +166,16 @@ Tu jest miejsce na opis źródeł. Dla każdej zmiennej: definicja, jednostka, �
 
 | Scenariusz | 2030 | 2035 | 2040 |
 |---|---:|---:|---:|
-| Ostrożny | 2,12 | 4,89 | 8,80 |
-| Bazowy | 2,30 | 5,59 | 10,40 |
-| Przyspieszony | 2,49 | 6,33 | 12,16 |
+| Ostrożny | 2,22 | 4,99 | 8,90 |
+| Bazowy | 2,40 | 5,68 | 10,50 |
+| Przyspieszony | 2,58 | 6,43 | 12,25 |
 
 - Rys. 4.5 `prognoza_scenariusze_wejsciowe_flota_energia_ev_2024_2040.png`
 - Ograniczenie: to samo zużycie dla BEV i PHEV (PHEV mogą zużywać mniej energii z sieci)
 - Odniesienie do krajowego zużycia energii: **[WKLEJ: roczne zużycie energii elektrycznej w Polsce z wiarygodnego źródła, np. ARE lub PSE — nie wpisywać wartości z pamięci]**
 
 ## 4.8 Podsumowanie i ograniczenia
-- Wyniki 2040: udział EV 30,8–46,8%, flota 2,96–4,09 mln, energia 8,8–12,2 TWh/rok
+- Wyniki 2040: udział EV 30,8–46,8%, flota 3,00–4,13 mln, energia 8,9–12,3 TWh/rok
 - Ograniczenia: krótki szereg ładowarek (2020–2025); walidacja na 2 latach; brak wycofań i liniowy trend rejestracji (górne oszacowanie floty i energii, patrz Tab. 4.12); BEV i PHEV razem; brak jawnego modelu regulacji UE; brak przedziałów predykcji; brak interpretacji przyczynowej; tylko ładowarki publiczne; PKB 2025 wstępny
 - Przejście do rozdziału 5: wynik w TWh/rok jest wejściem do oceny wpływu na wytwarzanie, przesył i dystrybucję w KSE (moc szczytowa wymaga osobnej analizy profilu ładowania — w tym rozdziale jej nie szacujemy)
 

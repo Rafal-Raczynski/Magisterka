@@ -226,15 +226,15 @@ $$
 N_{EV,t,s}=N_{EV,t-1,s}+N^{new}_{EV,t,s}.
 $$
 
-Podkreslic, ze punktem startowym jest 202 955 EV w 2025 r.
+Podkreslic, ze punktem startowym jest 235 300 EV w 2025 r.
 
 ### 4.6.3. Wyniki dla floty EV
 
 | Scenariusz | EV 2030 | EV 2035 | EV 2040 |
 |---|---:|---:|---:|
-| Ostrozny | 0,715 mln | 1,647 mln | 2,963 mln |
-| Bazowy | 0,775 mln | 1,881 mln | 3,502 mln |
-| Przyspieszony | 0,838 mln | 2,132 mln | 4,093 mln |
+| Ostrozny | 0,748 mln | 1,679 mln | 2,996 mln |
+| Bazowy | 0,808 mln | 1,913 mln | 3,535 mln |
+| Przyspieszony | 0,870 mln | 2,164 mln | 4,125 mln |
 
 ### 4.6.4. Ograniczenie dotyczace wycofan i zalozenia o rejestracjach
 Jasno napisac, ze:
@@ -242,7 +242,7 @@ Jasno napisac, ze:
 - dotyczy to floty calkowitej i floty EV,
 - wyniki do 2040 r. sa uproszczona projekcja i moga byc zawyzone,
 - nowe rejestracje to liniowy trend z lat 2020-2024: rosna z 547 tys. (2025) do 961 tys. (2040), a flota calkowita 35,0 mln to ok. 959 aut na 1000 mieszkancow (2024: 629 przy tej samej ludnosci); to gorne oszacowanie,
-- przy stalych rejestracjach na poziomie 2025 r. flota EV w 2040 r. wynosi 2,10 / 2,46 / 2,85 mln (zamiast 2,96 / 3,50 / 4,09 mln), a energia 6,2 / 7,3 / 8,5 TWh (zamiast 8,8 / 10,4 / 12,2 TWh); zrodlo: `wrazliwosc_floty_ev_na_rejestracje.csv`.
+- przy stalych rejestracjach na poziomie 2025 r. flota EV w 2040 r. wynosi 2,13 / 2,49 / 2,88 mln (zamiast 3,00 / 3,53 / 4,13 mln), a energia 6,3 / 7,4 / 8,5 TWh (zamiast 8,9 / 10,5 / 12,3 TWh); zrodlo: `wrazliwosc_floty_ev_na_rejestracje.csv`.
 
 ---
 
@@ -264,9 +264,9 @@ $$
 
 | Scenariusz | Energia 2030 | Energia 2035 | Energia 2040 |
 |---|---:|---:|---:|
-| Ostrozny | 2,12 TWh | 4,89 TWh | 8,80 TWh |
-| Bazowy | 2,30 TWh | 5,59 TWh | 10,40 TWh |
-| Przyspieszony | 2,49 TWh | 6,33 TWh | 12,16 TWh |
+| Ostrozny | 2,22 TWh | 4,99 TWh | 8,90 TWh |
+| Bazowy | 2,40 TWh | 5,68 TWh | 10,50 TWh |
+| Przyspieszony | 2,58 TWh | 6,43 TWh | 12,25 TWh |
 
 ### 4.7.4. Ograniczenie interpretacyjne
 Wyjasnic, ze jedno zuzycie jednostkowe zastosowano wspolnie do BEV i PHEV. Rzeczywiste zuzycie energii przez PHEV moze byc nizsze i zalezy od udzialu jazdy w trybie elektrycznym.
@@ -358,7 +358,7 @@ Ponizsze fragmenty mozna wykorzystac jako baze tekstu. Przed zlozeniem pracy dos
 
 ### Flota i energia
 
-> Liczbe EV we flocie wyznaczono poprzez polaczenie prognozowanego udzialu EV w nowych rejestracjach z prognoza lacznej liczby nowych rejestracji samochodow osobowych. Punktem poczatkowym jest obserwowany stan 202 955 pojazdow EV w 2025 r. W kazdym kolejnym roku liczba nowych EV jest obliczana jako iloczyn liczby wszystkich nowych rejestracji i prognozowanego udzialu EV. Nastepnie nowe pojazdy sa dodawane do stanu z poprzedniego roku.
+> Liczbe EV we flocie wyznaczono poprzez polaczenie prognozowanego udzialu EV w nowych rejestracjach z prognoza lacznej liczby nowych rejestracji samochodow osobowych. Punktem poczatkowym jest obserwowany stan 235 300 pojazdow EV w 2025 r. W kazdym kolejnym roku liczba nowych EV jest obliczana jako iloczyn liczby wszystkich nowych rejestracji i prognozowanego udzialu EV. Nastepnie nowe pojazdy sa dodawane do stanu z poprzedniego roku.
 
 > W podstawowym wariancie obliczeniowym nie modelowano wycofywania pojazdow z eksploatacji. Oznacza to, ze liczba EV jest kumulowana, a nie pomniejszana o pojazdy wycofane. To uproszczenie moze prowadzic do zawyzenia stanu floty w dlugim okresie. Wyniki nalezy traktowac jako projekcje warunkowe w wariancie bez wycofan.
 
