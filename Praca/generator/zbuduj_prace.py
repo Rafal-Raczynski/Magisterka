@@ -9,6 +9,8 @@ z komentarzem zawierajacym pelny opis zrodla.
 
 Uruchomienie:  .venv\\Scripts\\python.exe Praca\\generator\\zbuduj_prace.py
 Wymaga tymczasowo pakietow python-docx, lxml, pillow, pypandoc_binary.
+Numery stron w spisach uzupelnia Word: skrypt odswiez_pola.ps1 (otwiera plik w tle, odswieza pola
+i zapisuje) lub reczne Ctrl+A, F9 po otwarciu pliku.
 """
 import copy
 import json
@@ -661,8 +663,8 @@ def caption_paragraph(kind, chap, n, cap_inl, ctx):
     p = para(style="Legenda", jc="center" if kind == "fig" else None)
     b_toc, b_ref = next_bm(), next_bm()
     p.append(bm_start(toc_name, b_toc))
-    p.append(bm_start(bm_name(kind, num), b_ref))
     p.append(mk_run(label))
+    p.append(bm_start(bm_name(kind, num), b_ref))     # zakladka obejmuje tylko numer (np. 2.1)
     p.append(fld_simple(" STYLEREF 1 \\s ", str(chap)))
     p.append(mk_run("."))
     p.append(fld_simple(" SEQ %s \\* ARABIC \\s 1 " % seq, str(n)))
