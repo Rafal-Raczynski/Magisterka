@@ -452,12 +452,21 @@ chk("4", "Test kroczacy RMSE bez korekty ('2,62')", 2.62, np.sqrt(((kr["bez"] - 
 chk("4", "Test kroczacy MAE z korekta ('3,06')", 3.06, (kr["z_korekta"] - kr["rzecz"]).abs().mean(), tol=0.005)
 
 # ---------------------------------------------------------------- D. flota
-gus = pd.read_csv(RAW / "rejestracje_i_flota" / "TRAN_1733_CTAB_20260913121634.csv", sep=";", encoding="utf-8")
-gus = gus.iloc[0, 2:].dropna()
-gus.index = [int(str(i).split(";")[1]) for i in gus.index]
-gus = gus.astype(float)
+def czytaj_gus(plik):
+    g = pd.read_csv(plik, sep=";", encoding="utf-8")
+    g = g.iloc[0, 2:].dropna()
+    g.index = [int(str(i).split(";")[1]) for i in g.index]
+    return g.astype(float)
+
+
+gus_stary = czytaj_gus(RAW / "rejestracje_i_flota" / "TRAN_1733_CTAB_20260913121634.csv")
+gus = czytaj_gus(RAW / "rejestracje_i_flota" / "BDL_32561_samochody_osobowe_Polska_1999_2025_pobrano_20261230.csv")
+chk("4", "GUS 1999-2024: nowy plik BDL zgodny z eksportem TRAN_1733 (maks. roznica)", 0, float((gus.loc[:2024] - gus_stary).abs().max()))
 chk("4", "GUS flota 2023 ('27,23 mln')", 27.23, gus[2023] / 1e6, tol=0.005)
 chk("4", "GUS flota 2024 ('22,95 mln' / 22 951 213)", 22951213, gus[2024])
+chk("4", "GUS flota 2025 ('24 356 010' / '24,36 mln')", 24356010, gus[2025])
+chk("4", "Wzrost floty w 2025 ('1,40 mln')", 1.40, (gus[2025] - gus[2024]) / 1e6, tol=0.005)
+chk("4", "Wzrost floty w 2025 ('6,1%')", 6.1, 100 * (gus[2025] / gus[2024] - 1), tol=0.05)
 chk("4", "Spadek 2024 ('4,28 mln')", 4.28, (gus[2023] - gus[2024]) / 1e6, tol=0.005)
 chk("4", "Spadek 2024 ('15,7%')", 15.7, 100 * (gus[2023] - gus[2024]) / gus[2023], tol=0.05)
 chk("4", "GUS 2018-2023: srednio 0,76 mln rocznie", 0.76, (gus[2023] - gus[2018]) / 5 / 1e6, tol=0.005)
@@ -470,22 +479,24 @@ chk("4", "Nachylenie trendu rejestracji ('27,6 tys./rok')", 27.6, a / 1000, tol=
 Rt = pd.Series({t: a * t + b0 for t in range(2025, 2041)})
 for rok, t in ((2025, 547), (2030, 685), (2035, 823), (2040, 961)):
     chk("4", f"Tab. 4.9 R_t {rok} [tys.]", t, Rt[rok] / 1000, tol=0.5)
-F = {2024: float(gus[2024])}
-for t in range(2025, 2041):
+F = {2024: float(gus[2024]), 2025: float(gus[2025])}
+for t in range(2026, 2041):
     F[t] = F[t - 1] + Rt[t]
 F = pd.Series(F)
-for rok, t in ((2025, 23.50), (2030, 26.65), (2035, 30.49), (2040, 35.02)):
+for rok, t in ((2025, 24.36), (2030, 27.51), (2035, 31.35), (2040, 35.87)):
     chk("4", f"Tab. 4.9 flota calkowita {rok} [mln]", t, F[rok] / 1e6, tol=0.005)
-chk("4", "Srednio 0,75 mln/rok 2024-2040", 0.75, (F[2040] - F[2024]) / 16 / 1e6, tol=0.005)
+chk("4", "Srednio 0,77 mln/rok 2025-2040", 0.77, (F[2040] - F[2025]) / 15 / 1e6, tol=0.005)
 R25eafo = pl.loc[2025, "szacowana_liczba_wszystkich_nowych_rejestracji"]
 chk("4", "Rejestracje 2025 wg EAFO ('598 tys.')", 598, R25eafo / 1000, tol=0.5)
+chk("4", "Wzrost floty 2025 wiekszy niz nowe rejestracje ('okolo 0,6 mln' rejestracji)", 0.6, R25eafo / 1e6, tol=0.05)
 chk("4", "Trend vs EAFO 2025 ('o 8% nizsza')", 8, 100 * (1 - Rt[2025] / R25eafo), tol=0.5)
 chk("4", "Wzrost rejestracji 2025->2040 ('76%')", 76, 100 * (Rt[2040] / Rt[2025] - 1), tol=0.5)
 pop25 = float(ludnosc[(ludnosc.panstwo == "Polska") & (ludnosc.rok == 2025)]["ludnosc"].iloc[0])
 chk("4", "Ludnosc 1.01.2025 ('36,5 mln')", 36.5, pop25 / 1e6, tol=0.05)
-chk("4", "Samochody na 1000 mieszk. 2040 ('959')", 959, F[2040] / pop25 * 1000, tol=0.5)
+chk("4", "Samochody na 1000 mieszk. 2040 ('983')", 983, F[2040] / pop25 * 1000, tol=0.5)
+chk("4", "Samochody na 1000 mieszk. 2025 ('667')", 667, gus[2025] / pop25 * 1000, tol=0.5)
 chk("4", "Samochody na 1000 mieszk. 2024 ('629')", 629, gus[2024] / pop25 * 1000, tol=0.5)
-chk("4", "Wzrost wskaznika 2024->2040 'ponad polowe'", 1, int(F[2040] / gus[2024] > 1.5), uwaga=f"x{F[2040] / gus[2024]:.2f}")
+chk("4", "Wzrost wskaznika 2025->2040 ('o 47%')", 47, 100 * (F[2040] / gus[2025] - 1), tol=0.5)
 
 p_s = {s: udzialy[s].set_index("rok")["p"] for s in okna}
 
@@ -499,12 +510,12 @@ def flota_ev(s, Rseries):
 
 NEV = {s: flota_ev(s, Rt) for s in okna}
 t410 = {2030: (0.748, 0.808, 0.870), 2035: (1.679, 1.913, 2.164), 2040: (2.996, 3.535, 4.125)}
-sh410 = {2030: (2.8, 3.0, 3.3), 2035: (5.5, 6.3, 7.1), 2040: (8.6, 10.1, 11.8)}
+sh410 = {2030: (2.7, 2.9, 3.2), 2035: (5.4, 6.1, 6.9), 2040: (8.4, 9.9, 11.5)}
 for rok in t410:
     for s, v, sv in zip(okna, t410[rok], sh410[rok]):
         chk("4", f"Tab. 4.10 flota EV {rok} {s} [mln]", v, NEV[s][rok] / 1e6, tol=0.0005)
         chk("4", f"Tab. 4.10 udzial we flocie {rok} {s} [%]", sv, 100 * NEV[s][rok] / F[rok], tol=0.05)
-chk("4", "Flota EV 2025 jako % floty calkowitej ('1,0%')", 1.0, 100 * N25 / F[2025], tol=0.05)
+chk("4", "Flota EV 2025 jako % floty calkowitej GUS ('0,97%')", 0.97, 100 * N25 / F[2025], tol=0.005)
 chk("4", "Bazowy: wzrost floty EV 2025->2040 ('ok. 15-krotnie')", 15, NEV["bazowy"][2040] / N25, tol=0.1)
 chk("4", "Rozpietosc floty EV 2040 ('1,13 mln')", 1.13, (NEV["przyspieszony"][2040] - NEV["ostrozny"][2040]) / 1e6, tol=0.005)
 nowe = pl.loc[2020:2025, "liczba_ev_w_nowych_rejestracjach"].sum()
@@ -529,9 +540,8 @@ for s in okna:
         chk("4", f"Tab. 4.11 flota EV 2040 {s} {lab} [mln]", v, n / 1e6, tol=0.005)
     for lab, v, n in (("trend", t414[s][0], NEV[s][2040]), ("547", t414[s][1], n547), ("598", t414[s][2], n598)):
         chk("4", f"Tab. 4.14 energia 2040 {s} {lab} [TWh]", v, n * e_pojazd / 1e9, tol=0.05)
-dobr = {"547": F[2024] + 16 * Rt[2025]}
-chk("4", "Flota calkowita 2040 przy stalych rej. 547 tys. ('31,7 mln')", 31.7, (F[2024] + 16 * Rt[2025]) / 1e6, tol=0.05)
-chk("4", "... na 1000 mieszkancow ('869')", 869, (F[2024] + 16 * Rt[2025]) / pop25 * 1000, tol=0.5)
+chk("4", "Flota calkowita 2040 przy stalych rej. 547 tys. ('32,6 mln')", 32.6, (F[2025] + 15 * Rt[2025]) / 1e6, tol=0.05)
+chk("4", "... na 1000 mieszkancow ('892')", 892, (F[2025] + 15 * Rt[2025]) / pop25 * 1000, tol=0.5)
 for s in okna:
     n547 = flota_ev(s, Rconst["547"])[2040]
     n598 = flota_ev(s, Rconst["598"])[2040]
@@ -557,7 +567,7 @@ for s, v in zip(okna, (8.5, 10.0, 11.6)):
     chk("4", f"... obnizenie vs koniec roku {s} (ok. 5%)", 5, 100 * (1 - sr / NEV[s][2040]), tol=0.7)
 
 # tab. 4.15
-for s, (a1, a2, a3, a4) in {"ostrozny": (30.8, 3.00, 8.6, 8.9), "bazowy": (38.4, 3.53, 10.1, 10.5), "przyspieszony": (46.8, 4.13, 11.8, 12.3)}.items():
+for s, (a1, a2, a3, a4) in {"ostrozny": (30.8, 3.00, 8.4, 8.9), "bazowy": (38.4, 3.53, 9.9, 10.5), "przyspieszony": (46.8, 4.13, 11.5, 12.3)}.items():
     chk("4", f"Tab. 4.15 {s}: udzial EV 2040", a1, p_s[s][2040], tol=0.05)
     chk("4", f"Tab. 4.15 {s}: flota EV 2040", a2, NEV[s][2040] / 1e6, tol=0.005)
     chk("4", f"Tab. 4.15 {s}: udzial we flocie", a3, 100 * NEV[s][2040] / F[2040], tol=0.05)
@@ -629,6 +639,41 @@ chk("3", "KPEiK: energia WEM 2035 = 505 ktoe ('5,87')", 5.87, 505 * 11.63 / 1000
 chk("3", "KPEiK: energia WAM 2035 = 591 ktoe ('6,87')", 6.87, 591 * 11.63 / 1000, tol=0.005)
 # porownanie modelu z KPEiK (informacyjnie)
 chk("3,4", "Model (bazowy) 2040 vs KPEiK: flota EV 3,53 mln miesci sie miedzy WEM 3,01 a WAM 4,26", 1, int(3.013 <= NEV["bazowy"][2040] / 1e6 <= 4.257))
+
+# ---------------------------------------------------------------- uzasadnienie scenariuszy (4.5.1)
+def udzial_2040_dla_mnoznika(m):
+    d = pd.DataFrame({"pkb": PKB25 + b_s["bazowy"] * (lata - 2025), "L": L25pl + m * prz, "panstwo": "Polska"})
+    d["lnL"] = np.log1p(d["L"])
+    return float(sigm(mS.predict(macierz(d, pS, ["pkb", "lnL"], mS.params.index))).iloc[-1] * 100)
+
+
+chk("4", "Udzial EV 2040, mnoznik ladowarek 0,75 przy bazowym PKB", 35.6, udzial_2040_dla_mnoznika(0.75), tol=0.05)
+chk("4", "Udzial EV 2040, mnoznik ladowarek 1,25 przy bazowym PKB", 40.6, udzial_2040_dla_mnoznika(1.25), tol=0.05)
+for s, tys, proc in zip(okna, (50, 62, 74), (57, 71, 85)):
+    punkty = sciezki[s].set_index("rok")["L"][2030] * pop25 / 1e5
+    chk("4", f"Punkty ladowania 2030 {s} [tys.]", tys, punkty / 1000, tol=0.5)
+    chk("4", f"Punkty ladowania 2030 {s} jako % celu 86 949", proc, 100 * punkty / 86949, tol=0.5)
+chk("4", "Cel punktow 2025 (23 670) zrealizowany wg EAFO [%]", 61, 100 * 14521 / 23670, tol=0.5)
+
+# ---------------------------------------------------------------- uzasadnienie zalozen zuzycia energii (4.7.1, 4.7.2)
+es = pd.read_csv(RAW / "energia_transport" / "eurostat_nrg_bal_c_PL_FC_TRA_ROAD_E_E7000_KTOE.csv", encoding="utf-8-sig").set_index("rok")
+GWH = 11.63                                  # 1 ktoe = 11,63 GWh
+baza_gwh = es.loc[2000:2010, "ktoe"].mean() * GWH
+chk("4", "Poziom bazowy zuzycia (trolejbusy) 2000-2010 ('ok. 21 GWh')", 21, baza_gwh, tol=0.5)
+flota_sr = {r: (pl.loc[r, "liczba_ev_we_flocie"] + pl.loc[r - 1, "liczba_ev_we_flocie"]) / 2 for r in range(2022, 2026)}
+netto = {r: es.loc[r, "ktoe"] * GWH - baza_gwh for r in range(2022, 2026)}
+kwh_na_ev = {r: netto[r] * 1e6 / flota_sr[r] for r in range(2022, 2026)}
+for r, t in zip(range(2022, 2026), (3165, 2809, 2978, 2486)):
+    chk("4", f"Zuzycie na pojazd EV wg Eurostatu i EAFO {r} [kWh]", t, kwh_na_ev[r], tol=1)
+chk("4", "Srednie zuzycie na pojazd EV 2022-2025 ('2 860 kWh')", 2860, np.mean(list(kwh_na_ev.values())), tol=5)
+chk("4", "Zuzycie na pojazd EV wazone flota ('2 750 kWh')", 2750, sum(netto.values()) * 1e6 / sum(flota_sr.values()), tol=5)
+chk("4", "Przyjete 2 970 kWh jest wieksze niz srednie z danych (gorne oszacowanie)", 1, int(2970 > np.mean(list(kwh_na_ev.values()))))
+chk("4", "KPEiK 21 kWh/100 km x 15 000 km ('3 150 kWh')", 3150, 15000 / 100 * 21, tol=0.5)
+chk("4", "KPEiK 23 kWh/100 km x 15 000 km ('3 450 kWh')", 3450, 15000 / 100 * 23, tol=0.5)
+chk("4", "Eurostat 2025: zuzycie energii w transporcie drogowym ('0,49 TWh')", 0.49, es.loc[2025, "ktoe"] * GWH / 1000, tol=0.005)
+chk("4", "Wzrost floty EV w 2025 ('okolo dwie trzecie')", 2 / 3, pl.loc[2025, "liczba_ev_we_flocie"] / pl.loc[2024, "liczba_ev_we_flocie"] - 1, tol=0.01)
+chk("4", "Energia 2025 dla sredniej floty z roku ('0,56 TWh')", 0.56, flota_sr[2025] * e_pojazd / 1e9, tol=0.005)
+chk("4", "Energia 2025 dla floty na koniec roku ('0,70 TWh')", 0.70, N25 * e_pojazd / 1e9, tol=0.005)
 
 wyniki = pd.DataFrame(WYNIKI)
 wyniki.to_csv(Path(sys.argv[1]) if len(sys.argv) > 1 else "wyniki_walidacji.csv", index=False, encoding="utf-8-sig")

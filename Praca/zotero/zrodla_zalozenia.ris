@@ -1,0 +1,109 @@
+TY  - RPRT
+AU  - KOBiZE,
+TI  - Poland's National Inventory Document 2025
+PB  - Krajowy Ośrodek Bilansowania i Zarządzania Emisjami (KOBiZE), Instytut Ochrony Środowiska - PIB
+PY  - 2025
+DA  - 2025/04/15/
+UR  - https://unfccc.int/sites/default/files/resource/NID%202025%20POL%2015.04.2025.pdf
+Y2  - 2026/12/30/
+LA  - en
+KW  - Magisterka
+KW  - CYT:R4-11
+KW  - do-weryfikacji
+N1  - NIE OTWORZYŁEM TEGO PLIKU (serwer UNFCCC blokuje pobieranie automatyczne). Według opracowania wtórnego (next-auto.pl, 30.11.2026) w rozdziale o transporcie drogowym jest wykres średniego rocznego przebiegu w 2023 r. na podstawie CEPiK: ok. 9 tys. km (benzyna), 11 tys. (LPG), 12 tys. (ON), 14 tys. km (samochody elektryczne). Liczby odczytane z wykresu przez autora tamtego artykułu. SPRAWDŹ w oryginale: numer rozdziału i wykresu, wartość dla EV. Nowsza wersja: NID 2026 (dane za 2024 r.).
+ER  - 
+
+TY  - ELEC
+AU  - ODYSSEE-MURE,
+TI  - Change in distance travelled by car
+T2  - ODYSSEE-MURE. Efficiency by sector: Transport
+UR  - https://www.odyssee-mure.eu/publications/efficiency-by-sector/transport/distance-travelled-by-car.html
+Y2  - 2026/12/30/
+LA  - en
+KW  - Magisterka
+KW  - CYT:R4-11
+KW  - do-weryfikacji
+N1  - Sprawdzone na stronie: średnia UE 10 600 km/rok w 2024 r., maksimum Irlandia 16 700 km, Malta ok. 7 000 km. Wartość dla Polski nie jest podana w tekście strony (jest tylko na wykresie) - odczytaj z wykresu lub bazy ODYSSEE. Według serwisu motoguru.pl (24.09.2026, powołującego się na EEA) wartość dla Polski to ok. 15 tys. km w 2023 r., ale tego nie sprawdziłem w źródle pierwotnym. DO UZUPEŁNIENIA: tytuł strony i data jej aktualizacji.
+ER  - 
+
+TY  - JOUR
+AU  - Weiss, Martin
+AU  - Winbush, Trey
+AU  - Newman, Alexandra
+AU  - Helmers, Eckard
+TI  - Energy Consumption of Electric Vehicles in Europe
+JO  - Sustainability
+VL  - 16
+IS  - 17
+SP  - 7529
+PY  - 2024
+DA  - 2024/08/30/
+DO  - 10.3390/su16177529
+UR  - https://doi.org/10.3390/su16177529
+LA  - en
+KW  - Magisterka
+KW  - CYT:R4-12
+N1  - Dane bibliograficzne ZWERYFIKOWANE w Crossref. Wyniki z fragmentu strony MDPI (pełnego tekstu nie czytałem): zużycie certyfikowane 19 ± 4 kWh/100 km, rzeczywiste 21 ± 4 kWh/100 km; dla wszystkich nowych rejestracji w UE w 2022 r. EEA podaje średnio 16,6 kWh/100 km (zużycie certyfikowane). SPRAWDŹ w pełnym tekście, czy wartości dotyczą energii pobranej z sieci (czyli ze stratami ładowania), czy z baterii. Artykuł w otwartym dostępie.
+ER  - 
+
+TY  - STAT
+AU  - European Commission,
+TI  - Commission Regulation (EU) 2017/1151 of 1 June 2017 supplementing Regulation (EC) No 715/2007 of the European Parliament and of the Council on type-approval of motor vehicles with respect to emissions from light passenger and commercial vehicles (Euro 5 and Euro 6) and on access to vehicle repair and maintenance information
+DA  - 2017/06/01/
+PY  - 2017
+UR  - https://eur-lex.europa.eu/eli/reg/2017/1151/oj
+LA  - en
+KW  - Magisterka
+KW  - CYT:R4-12
+KW  - do-weryfikacji
+N1  - Tytuł skrócony i z pamięci, strony EUR-Lex nie otwierałem. Zawiera procedurę WLTP; zużycie energii elektrycznej samochodów BEV (zał. XXI, podzał. 8) jest liczone na podstawie energii pobranej z sieci podczas ładowania (opis laboratorium badawczego, nie tekst rozporządzenia). Z tego wynika, że zużycie certyfikowane (np. 16,6 lub 19 kWh/100 km) już zawiera straty ładowania. SPRAWDŹ w tekście podzałącznika 8 i skopiuj pełny tytuł z EUR-Lex.
+ER  - 
+
+TY  - JOUR
+AU  - Apostolaki-Iosifidou, Elpiniki
+AU  - Codani, Paul
+AU  - Kempton, Willett
+TI  - Measurement of power loss during electric vehicle charging and discharging
+JO  - Energy
+VL  - 127
+SP  - 730
+EP  - 742
+PY  - 2017
+DA  - 2017/05//
+DO  - 10.1016/j.energy.2017.03.015
+UR  - https://doi.org/10.1016/j.energy.2017.03.015
+LA  - en
+KW  - Magisterka
+KW  - CYT:R4-13
+N1  - Dane bibliograficzne ZWERYFIKOWANE w Crossref. Z fragmentu publikacji: zmierzone straty w jedną stronę 12-36% w badanych warunkach (całość: transformator budynku, urządzenie energoelektroniczne i bateria), sprawność ładowarki 80% przy 1 kW do 95% powyżej 6 kW. Pełny tekst czytałem tylko we fragmentach. Wynik dotyczy układu testowego w USA, nie sieci w Polsce.
+ER  - 
+
+TY  - CONF
+AU  - Sears, Justine
+AU  - Roberts, David
+AU  - Glitman, Karen
+TI  - A comparison of electric vehicle Level 1 and Level 2 charging efficiency
+T2  - 2014 IEEE Conference on Technologies for Sustainability (SusTech)
+PY  - 2014
+DA  - 2014/07//
+DO  - 10.1109/SusTech.2014.7046253
+UR  - https://ieeexplore.ieee.org/abstract/document/7046253
+LA  - en
+KW  - Magisterka
+KW  - CYT:R4-13
+KW  - do-weryfikacji
+N1  - Z abstraktu na IEEE Xplore: średnia sprawność ładowania Level 2 wynosi 89,4% (straty ok. 10,6%), Level 1 83,8% (straty ok. 16,2%). SPRAWDŹ: imiona autorów i numery stron (pisałem z pamięci), DOI zbudowany z numeru dokumentu IEEE 7046253 - potwierdź, że działa. Badanie dotyczy aut w USA (120 V i 240 V).
+ER  - 
+
+TY  - ELEC
+AU  - Eurostat,
+TI  - Complete energy balances (nrg_bal_c)
+T2  - Eurostat Data Browser
+UR  - https://ec.europa.eu/eurostat/databrowser/view/nrg_bal_c/default/table
+Y2  - 2026/12/30/
+LA  - en
+KW  - Magisterka
+KW  - CYT:R4-14
+KW  - do-weryfikacji
+N1  - Dane użyte do kontroli założeń z rozdz. 4.7 (przypis 14): pozycja FC_TRA_ROAD_E (końcowe zużycie energii w transporcie drogowym), nośnik E7000 (energia elektryczna), jednostka KTOE, Polska, lata 1990-2025. Pobrane przez API Eurostatu. Polska: 2022 - 14,2 ktoe, 2023 - 19,8, 2024 - 31,7, 2025 - 42,1 (1 ktoe = 11,63 GWh). W danych nie było flag, ale sprawdź w przeglądarce Eurostatu, czy 2025 nie jest wstępny. Uwaga: pozycja obejmuje także pojazdy dostawcze i autobusy oraz trolejbusy (poziom bazowy ok. 21 GWh rocznie przed 2010 r. odjąłem). DO UZUPEŁNIENIA: tytuł zbioru i data aktualizacji ze strony Eurostatu.
+ER  - 

@@ -48,6 +48,8 @@ Dzięki temu ścieżka każdego scenariusza zaczyna się od faktycznej wartości
 
 Źródło: obliczenia własne. Punkt wyjścia wszystkich scenariuszy: PKB 2025 = 33 816,5 PPS, punkty ładowania 2025 = 39,79 na 100 tys. mieszkańców.
 
+Scenariusze stanowią analizę wrażliwości i różnią się założeniami o dwóch zmiennych modelu. Tempo wzrostu PKB wyznaczono z danych historycznych dla trzech okien czasowych. Mnożniki przyrostu punktów ładowania 0,75 i 1,25 są założeniem własnym, czyli symetrycznym odchyleniem o ±25% od dopasowanej krzywej. Przy bazowej ścieżce PKB udział EV w 2040 r. wynosi wtedy od 35,6% do 40,6%, wobec 38,4% w scenariuszu bazowym. W 2030 r. scenariusze odpowiadają około 50, 62 i 74 tys. publicznych punktów ładowania (przy ludności z 1 stycznia 2025 r.), czyli 57–85% celu z Krajowych ram polityki (86 949, sekcja 3.2). Cel tego dokumentu na 2025 r. (23 670) zrealizowano według danych EAFO w około 61%. Porównanie jest przybliżone, ponieważ EAFO i Krajowe ramy mogą liczyć punkty inaczej, a cel obejmuje także lekkie pojazdy użytkowe. Otrzymane floty EV w 2040 r. (3,00–4,13 mln) są zbliżone do wartości przyjętych w KPEiK (3,01–4,26 mln). Nie jest to niezależna walidacja, ponieważ KPEiK zawiera założenia, a wynik modelu zależy od przyjętego trendu rejestracji (tabela 4.11).
+
 ![](../rysunki/Rys_4_4_sciezki_wejsciowe.png)
 
 **Rysunek 4.4.** Ścieżki PKB per capita i liczby punktów ładowania w scenariuszach dla Polski. Źródło: obliczenia własne.

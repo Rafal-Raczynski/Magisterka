@@ -14,7 +14,7 @@ import pandas as pd
 
 KATALOG = Path(__file__).resolve().parents[2]
 MODEL = KATALOG / "Magisterka_Uporzadkowana" / "10_nowy_model"
-GUS = MODEL / "dane_surowe" / "rejestracje_i_flota" / "TRAN_1733_CTAB_20260913121634.csv"
+GUS = MODEL / "dane_surowe" / "rejestracje_i_flota" / "BDL_32561_samochody_osobowe_Polska_1999_2025_pobrano_20261230.csv"
 WYNIKI = MODEL / "wyniki" / "wyniki_modelu"
 FLOTA_CALK = WYNIKI / "prognoza_calkowitej_flota_samochodow_2025_2040.csv"
 FLOTA_EV = WYNIKI / "prognoza_scenariusze_wejsciowe_flota_energia_ev_2025_2040.csv"
@@ -37,10 +37,11 @@ def main() -> None:
     gus = pd.read_csv(GUS, sep=";")
     kol = [c for c in gus.columns if c.startswith("samochody osobowe;")]
     hist = pd.Series({int(c.split(";")[1]): float(gus.loc[0, c]) for c in kol}).sort_index()
-    hist = hist.loc[2010:2024] / 1e6
+    hist = hist.loc[2010:2025] / 1e6
     calk = pd.read_csv(FLOTA_CALK).set_index("rok")
     flota = calk["szacowana_calkowita_flota_samochodow_osobowych"] / 1e6
-    stale = 22.951213 + calk.loc[2025, "szacowane_wszystkie_nowe_rejestracje"] / 1e6 * (flota.index - 2024)
+    flota = flota.loc[2025:]
+    stale = hist[2025] + calk.loc[2025, "szacowane_wszystkie_nowe_rejestracje"] / 1e6 * (flota.index - 2025)
     stale = pd.Series(np.asarray(stale), index=flota.index)
 
     fig, ax = plt.subplots(figsize=(8.5, 5.2))

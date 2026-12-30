@@ -157,6 +157,8 @@ Scenariusze różnią się dwiema ścieżkami wejściowymi:
 
 Każda ścieżka PKB jest zakotwiczona w polskiej wartości z 2025 r. (33 816,5 PPS na mieszkańca). Infrastruktura opiera się na krzywej logistycznej dopasowanej do danych Polski z lat 2020–2025, zakotwiczonej w gęstości około 39,8 punktu na 100 tys. mieszkańców w 2025 r. Mnożnik dotyczy przyszłego przyrostu ponad poziom z 2025 r., a nie całego poziomu infrastruktury.
 
+Mnożniki 0,75 i 1,25 są założeniem własnym (±25% od dopasowanej krzywej). Przy bazowej ścieżce PKB udział EV w 2040 r. wynosi wtedy 35,6–40,6%, wobec 38,4% w scenariuszu bazowym. W 2030 r. scenariusze odpowiadają około 50, 62 i 74 tys. publicznych punktów ładowania, czyli 57–85% celu z Krajowych ram polityki (86 949); cel na 2025 r. (23 670) zrealizowano w około 61%. Floty EV w 2040 r. (3,00–4,13 mln) są zbliżone do wartości z KPEiK (3,01–4,26 mln). Nie jest to niezależna walidacja, a porównanie punktów ładowania jest przybliżone ze względu na możliwe różnice w sposobie ich liczenia i inny zakres pojazdów.
+
 Przyjęte warianty są scenariuszami trendowymi opartymi na ścieżkach PKB i ładowarek, bez jawnego wymuszania zgodności z regulacjami UE. Cele redukcji emisji nowych pojazdów, określone m.in. w [rozporządzeniu (UE) 2023/851](https://eur-lex.europa.eu/eli/reg/2023/851/oj/eng), odnoszą się do średnich emisji CO₂ flot producentów. Nie wyznaczają wprost udziału BEV+PHEV w polskich rejestracjach, dlatego nie zostały przeliczone na arbitralny próg udziału EV. Elastyczność rozliczania lat 2025–2027 wprowadzona [rozporządzeniem (UE) 2025/1214](https://eur-lex.europa.eu/eli/reg/2025/1214/oj/eng) również nie stanowi ścieżki udziału EV do 2040 r. Status regulacji po przeglądzie przewidzianym na 2026 r. należy zweryfikować przed złożeniem pracy.
 Rzeczywisty udział EV w 2025 r. (12,96%) jest wspólnym punktem odniesienia na wykresie i w tabeli, ale nie przesuwa predykcji regresji. Prognoza modelowa rozpoczyna się w 2026 r.; dlatego pierwszy rok może być niższy od ostatniej obserwacji. Zachowano wynik równania bez dodatkowej korekty reszty.
 
@@ -176,14 +178,14 @@ W dodatkowym teście kroczącym dla Polski (próba wspólna, model bez relacji k
 
 ### 4.4 Zakres prognozy i ograniczenia
 
-Prognozę liczby EV wyznaczono przez połączenie nowych scenariuszy udziału EV z prognozą całkowitych nowych rejestracji. Stan floty GUS po korekcie CEPiK za 2024 r. wynosi 22 951 213 samochodów osobowych. Po dodaniu oszacowanych rejestracji z 2025 r. wspólny punkt bazowy całkowitej floty wynosi 23 498 373; w 2040 r. prognoza osiąga 35 016 565 samochodów.
+Prognozę liczby EV wyznaczono przez połączenie nowych scenariuszy udziału EV z prognozą całkowitych nowych rejestracji. Stan floty GUS za 2025 r. wynosi 24 356 010 samochodów osobowych (za 2024 r., po korekcie CEPiK: 22 951 213) i jest wspólnym punktem bazowym całkowitej floty; w 2040 r. prognoza osiąga 35 874 202 samochody.
 
 | Rok | Całkowita flota samochodów osobowych |
 |---|---:|
-| 2025 | 23,50 mln |
-| 2030 | 26,65 mln |
-| 2035 | 30,49 mln |
-| 2040 | 35,02 mln |
+| 2025 (GUS) | 24,36 mln |
+| 2030 | 27,51 mln |
+| 2035 | 31,35 mln |
+| 2040 | 35,87 mln |
 
 Punktem początkowym dla liczby EV jest obserwowany stan z 2025 r.: 235 300 pojazdów. Nowe EV w każdym kolejnym roku obliczono jako prognozowany udział EV w rejestracjach pomnożony przez prognozę wszystkich nowych rejestracji. Wyniki kumulowano bez odejmowania pojazdów wycofywanych z eksploatacji.
 
@@ -205,6 +207,6 @@ W analizie wykorzystano następujące główne pliki wynikowe: tabelę udziału 
 
 Warianty wejściowe są deterministycznymi założeniami analizy wrażliwości. Nie obejmują przedziałów predykcji ani oszacowanych prawdopodobieństw. Model panelowy kontroluje stałe różnice między państwami, lecz nie identyfikuje samodzielnie efektów przyczynowych. Relacja kosztu była testowana, ale w modelu rozszerzonym jej współczynnik nie był istotny statystycznie; pominięcie jej w scenariuszowym równaniu należy traktować jako decyzję specyfikacyjną, a nie dowód braku znaczenia kosztów. Flota całkowita jest ekstrapolowana bez modelowania wycofań aut, a liczba EV we flocie jest kumulowana bez odejmowania wycofań EV; wyniki długookresowe należy interpretować jako uproszczone projekcje warunkowe.
 
-Liczba nowych rejestracji jest ekstrapolowana liniowo z lat 2020–2024 (547 tys. w 2025 r., 961 tys. w 2040 r.), co przy braku wycofań daje flotę całkowitą odpowiadającą ok. 959 samochodom na 1000 mieszkańców w 2040 r. (629 w 2024 r., przy ludności z 2025 r.). Założenie to zawyża również flotę EV: przy stałych rejestracjach na poziomie 2025 r. wynosiłaby ona w 2040 r. 2,13 / 2,49 / 2,88 mln (ostrożny / bazowy / przyspieszony) zamiast 3,00 / 3,53 / 4,13 mln, a roczna energia 6,3 / 7,4 / 8,5 TWh zamiast 8,9 / 10,5 / 12,3 TWh (`wrazliwosc_floty_ev_na_rejestracje.csv`).
+Liczba nowych rejestracji jest ekstrapolowana liniowo z lat 2020–2024 (547 tys. w 2025 r., 961 tys. w 2040 r.), co przy braku wycofań daje flotę całkowitą odpowiadającą ok. 983 samochodom na 1000 mieszkańców w 2040 r. (667 w 2025 r., 629 w 2024 r., przy ludności z 2025 r.). Założenie to zawyża również flotę EV: przy stałych rejestracjach na poziomie 2025 r. wynosiłaby ona w 2040 r. 2,13 / 2,49 / 2,88 mln (ostrożny / bazowy / przyspieszony) zamiast 3,00 / 3,53 / 4,13 mln, a roczna energia 6,3 / 7,4 / 8,5 TWh zamiast 8,9 / 10,5 / 12,3 TWh (`wrazliwosc_floty_ev_na_rejestracje.csv`).
 
 Wartości R² obu modeli nie stanowią bezpośrednio porównywalnego testu przewagi jednego wariantu, ponieważ modele oszacowano na różnych okresach i liczbach obserwacji. Do porównania predykcyjnego służą wyniki walidacji historycznej, w której oba warianty oceniono na wydzielonych obserwacjach z lat 2024–2025.

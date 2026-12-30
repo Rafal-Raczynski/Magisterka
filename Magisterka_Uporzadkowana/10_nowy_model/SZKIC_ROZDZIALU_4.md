@@ -183,6 +183,8 @@ Nastepnie opisac mnozniki przyszlego przyrostu:
 - bazowy: 1,00,
 - przyspieszony: 1,25.
 
+Uzasadnienie: mnozniki to zalozenie wlasne (+/-25%); porownac z Krajowymi ramami (punkty ladowania 2030) i KPEiK (flota 2040), zaznaczajac, ze to nie jest niezalezna walidacja.
+
 ### 4.5.4. Brak osobnego scenariusza regulacyjnego
 Wyjasnic:
 - cele UE dotycza srednich emisji CO2 nowych pojazdow we flotach producentow,
@@ -206,7 +208,7 @@ Wyjasnic:
 
 ### 4.6.1. Prognoza calkowitej floty samochodow
 Opisac:
-- kotwice GUS dla 2024 r.,
+- kotwice GUS dla 2024 i 2025 r. (flota po korekcie CEPiK; 2025: 24 356 010),
 - trend nowych rejestracji,
 - kumulacje bez odejmowania wycofan.
 
@@ -241,7 +243,7 @@ Jasno napisac, ze:
 - model nie odejmuje samochodow wycofanych z eksploatacji,
 - dotyczy to floty calkowitej i floty EV,
 - wyniki do 2040 r. sa uproszczona projekcja i moga byc zawyzone,
-- nowe rejestracje to liniowy trend z lat 2020-2024: rosna z 547 tys. (2025) do 961 tys. (2040), a flota calkowita 35,0 mln to ok. 959 aut na 1000 mieszkancow (2024: 629 przy tej samej ludnosci); to gorne oszacowanie,
+- nowe rejestracje to liniowy trend z lat 2020-2024: rosna z 547 tys. (2025) do 961 tys. (2040), a flota calkowita 35,9 mln to ok. 983 aut na 1000 mieszkancow (2025: 667, 2024: 629 przy tej samej ludnosci); to gorne oszacowanie,
 - przy stalych rejestracjach na poziomie 2025 r. flota EV w 2040 r. wynosi 2,13 / 2,49 / 2,88 mln (zamiast 3,00 / 3,53 / 4,13 mln), a energia 6,3 / 7,4 / 8,5 TWh (zamiast 8,9 / 10,5 / 12,3 TWh); zrodlo: `wrazliwosc_floty_ev_na_rejestracje.csv`.
 
 ---

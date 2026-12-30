@@ -1,4 +1,4 @@
-"""Wykres do sekcji 4.2 (Rys. 4.3): flota samochodów osobowych w Polsce wg GUS, 1999-2024.
+"""Wykres do sekcji 4.2 (Rys. 4.3): flota samochodów osobowych w Polsce wg GUS, 1999-2025.
 
 Uruchomienie:  .venv\\Scripts\\python.exe Rozdzial_4\\kod_rysunkow\\rys_4_3_flota_gus.py
 Wynik:         Rozdzial_4\\rysunki\\Rys_4_3_flota_gus.png
@@ -14,7 +14,7 @@ import pandas as pd
 KATALOG = Path(__file__).resolve().parents[2]
 GUS = (
     KATALOG / "Magisterka_Uporzadkowana" / "10_nowy_model" / "dane_surowe"
-    / "rejestracje_i_flota" / "TRAN_1733_CTAB_20260913121634.csv"
+    / "rejestracje_i_flota" / "BDL_32561_samochody_osobowe_Polska_1999_2025_pobrano_20261230.csv"
 )
 WYJSCIE = KATALOG / "Rozdzial_4" / "rysunki" / "Rys_4_3_flota_gus.png"
 SZARY, POMARANCZ = "#475569", "#d97706"
@@ -35,6 +35,7 @@ def main() -> None:
     ax.plot(przed.index, przed.values, "o-", color=SZARY, linewidth=2.2, markersize=5)
     ax.plot([2023, 2024], flota.loc[[2023, 2024]].values, "o-", color=POMARANCZ,
             linewidth=2.6, markersize=6)
+    ax.plot([2024, 2025], flota.loc[[2024, 2025]].values, "o-", color=SZARY, linewidth=2.2, markersize=5)
     ax.axvspan(2023.5, 2024.5, color=POMARANCZ, alpha=0.08)
 
     def mln(v: float) -> str:
@@ -44,6 +45,8 @@ def main() -> None:
                 xytext=(-8, 8), ha="right", fontsize=10, color=SZARY)
     ax.annotate(mln(flota[2024]), (2024, flota[2024]), textcoords="offset points",
                 xytext=(0, -18), ha="center", fontsize=10, color=POMARANCZ, fontweight="bold")
+    ax.annotate(mln(flota[2025]), (2025, flota[2025]), textcoords="offset points",
+                xytext=(0, 9), ha="center", fontsize=10, color=SZARY, fontweight="bold")
     ax.annotate(
         f"Czyszczenie rejestru CEPiK\n(10 czerwca 2024)\n−{abs(spadek):.2f} mln (−{abs(spadek_proc):.1f}%)".replace(".", ","),
         xy=(2023.45, (flota[2023] + flota[2024]) / 2), xytext=(2012.6, 15.0),
@@ -54,8 +57,8 @@ def main() -> None:
                 textcoords="offset points", xytext=(2, -17), fontsize=10, color=SZARY)
 
     ax.set_ylim(0, 30)
-    ax.set_xlim(1998.3, 2025)
-    ax.set_xticks(range(2000, 2025, 4))
+    ax.set_xlim(1998.3, 2026)
+    ax.set_xticks(range(2000, 2026, 4))
     ax.set_ylabel("Samochody osobowe (mln)")
     ax.set_xlabel("Rok")
     ax.yaxis.set_major_formatter(lambda v, _: f"{v:.0f}")
@@ -64,7 +67,7 @@ def main() -> None:
     ax.spines["right"].set_visible(False)
     fig.tight_layout()
     fig.savefig(WYJSCIE, dpi=220, facecolor="white")
-    print(f"Zapisano: {WYJSCIE} | 2023: {flota[2023]:.4f}, 2024: {flota[2024]:.4f}, zmiana: {spadek:.4f} ({spadek_proc:.2f}%)")
+    print(f"Zapisano: {WYJSCIE} | 2023: {flota[2023]:.4f}, 2024: {flota[2024]:.4f}, 2025: {flota[2025]:.4f}, zmiana 2024: {spadek:.4f} ({spadek_proc:.2f}%)")
 
 
 if __name__ == "__main__":

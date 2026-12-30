@@ -287,6 +287,8 @@ Parametry $K$, $r$ i $t_0$ dopasowuje się do polskich obserwacji z lat 2020–2
 $$L_{t,s}=L_{2025}+m_s\max(L^*(t)-L^*(2025),0).$$
 Poziom ładowarek w 2025 r. wynosi 39,786 punktu na 100 tys. mieszkańców. Mnożniki 0,75/1,00/1,25 oznaczają odpowiednio przyrost wolniejszy o 25%, bazowy i szybszy o 25%; są założeniami analizy wrażliwości, a nie wartościami oszacowanymi z danych ani prawdopodobieństwami scenariuszy.
 
+Kontrola zewnętrzna scenariuszy: przy bazowej ścieżce PKB same mnożniki 0,75–1,25 dają udział EV w 2040 r. 35,6–40,6%. Punkty ładowania w 2030 r. (ok. 50 / 62 / 74 tys.) to 57–85% celu z Krajowych ram polityki (86 949), a floty EV w 2040 r. (3,00 / 3,53 / 4,13 mln) są zbliżone do założeń KPEiK (WEM 3,01, WAM 4,26 mln). Nie jest to niezależna walidacja.
+
 Etap polityki UE pozostaje w danych jako informacja opisowa. Osobny skrypt scenariuszy impulsowych zachowano, ale nie jest on źródłem wyników przedstawionych poniżej.
 
 ### 7.3 Matematyka scenariuszy
@@ -316,37 +318,37 @@ W 2040 r. PKB wynosi około 49 942 / 55 728 / 62 390 PPS na mieszkańca, a gęst
 ## Etap 8: Prognoza liczby EV dla Polski
 
 ### 8.1 Całkowita flota samochodów (2025–2040)
-Obserwowany stan GUS za 2024 r. po korekcie CEPiK wynosi 22 951 213 samochodów osobowych i służy jako kotwica. Szacowaną liczbę wszystkich nowych rejestracji wyznacza się z panelu samochodów jako iloraz liczby nowych EV i ich udziału w nowych rejestracjach. Do tych oszacowań z lat 2020–2024 dopasowuje się liniowy trend:
+Obserwowany stan GUS za 2025 r. wynosi 24 356 010 samochodów osobowych (Bank Danych Lokalnych, zmienna 32561; pobrano 30.12.2026) i służy jako kotwica. Rok wcześniej, po czyszczeniu rejestru CEPiK, było ich 22 951 213. Szacowaną liczbę wszystkich nowych rejestracji wyznacza się z panelu samochodów jako iloraz liczby nowych EV i ich udziału w nowych rejestracjach. Do tych oszacowań z lat 2020–2024 dopasowuje się liniowy trend:
 $$\widehat{R}_t=\max(\widehat{a}+\widehat{b}t,0).$$
-Dopasowane nachylenie wynosi 27 589,97 pojazdu rocznie, a prognoza rejestracji w 2025 r. wynosi 547 159,7 pojazdu. Ten sam trend można zapisać z centrowaniem czasu względem 2025 r. jako:
+Dopasowane nachylenie wynosi 27 589,97 pojazdu rocznie, a wartość trendu w 2025 r. wynosi 547 159,7 pojazdu (rzeczywista liczba rejestracji z danych EAFO: 597 593). Ten sam trend można zapisać z centrowaniem czasu względem 2025 r. jako:
 $$\widehat{R}_t=\max\left(547\,159,7+27\,589,97(t-2025),0\right).$$
-Prognozowana flota całkowita jest liczona kumulacyjnie:
-$$\widehat{F}_{2024}=22\,951\,213,\qquad \widehat{F}_t=\widehat{F}_{t-1}+\widehat{R}_t,\quad t=2025,\ldots,2040.$$
-Wartość za 2025 r. (23 498 373) jest zatem oszacowaniem, nie obserwacją GUS. Korekta rejestru z 2024 r. pozostaje w danych historycznych jako jednorazowa zmiana poziomu i nie jest ekstrapolowana jako coroczny spadek.
+Prognozowana flota całkowita jest liczona kumulacyjnie od obserwowanego stanu z 2025 r.:
+$$F_{2025}=24\,356\,010,\qquad \widehat{F}_t=\widehat{F}_{t-1}+\widehat{R}_t,\quad t=2026,\ldots,2040.$$
+Wartość za 2025 r. jest zatem obserwacją GUS, a nie szacunkiem (we wcześniejszej wersji obliczeń było to 23 498 373, czyli stan z 2024 r. powiększony o trend rejestracji; zmiana podnosi całą ścieżkę o 857 637 samochodów). Korekta rejestru z 2024 r. pozostaje w danych historycznych jako jednorazowa zmiana poziomu i nie jest ekstrapolowana jako coroczny spadek.
 
 | Rok | Szacowana całkowita flota | Prognozowane nowe rejestracje |
 |---|---:|---:|
-| 2025 | 23,50 mln | 547 160 |
-| 2030 | 26,65 mln | 685 110 |
-| 2035 | 30,49 mln | 823 059 |
-| 2040 | 35,02 mln | 961 009 |
+| 2025 | 24,36 mln (dane GUS) | 547 160 (wartość trendu, niewykorzystana w flocie) |
+| 2030 | 27,51 mln | 685 110 |
+| 2035 | 31,35 mln | 823 059 |
+| 2040 | 35,87 mln | 961 009 |
 
-W tej metodzie nie odejmuje się samochodów wycofanych z eksploatacji, więc długookresowy stan floty może być zawyżony.
+W tej metodzie nie odejmuje się samochodów wycofanych z eksploatacji, więc długookresowy stan floty może być zawyżony. Nie uwzględnia się też przyrostu floty niezwiązanego z nowymi rejestracjami: w 2025 r. flota wzrosła o 1,40 mln, a nowych rejestracji było ok. 0,6 mln (różnica to m.in. rejestracje używanych aut z importu).
 
-Konsekwencją liniowego trendu jest wzrost rocznych rejestracji z 547 tys. (2025) do 961 tys. (2040). Flota 35,0 mln odpowiadałaby wtedy ok. 959 samochodom na 1000 mieszkańców przy ludności Polski z 2025 r. (36,5 mln); w 2024 r. było to 629 przy tej samej ludności. Wynik dla floty całkowitej jest więc górnym oszacowaniem. Założenie to podnosi także flotę EV, ponieważ nowe EV są iloczynem $\widehat{R}_t$ i udziału EV. Przy stałych rejestracjach na poziomie 2025 r. (547 tys.) flota EV w 2040 r. wynosi 2,13 / 2,49 / 2,88 mln (ostrożny / bazowy / przyspieszony) zamiast 3,00 / 3,53 / 4,13 mln, a energia 6,3 / 7,4 / 8,5 TWh zamiast 8,9 / 10,5 / 12,3 TWh. Wyniki: `wyniki/wyniki_modelu/wrazliwosc_floty_ev_na_rejestracje.csv` (skrypt `kontrole_odpornosci_i_wrazliwosci.py`).
+Konsekwencją liniowego trendu jest wzrost rocznych rejestracji z 547 tys. (2025) do 961 tys. (2040). Flota 35,9 mln odpowiadałaby wtedy ok. 983 samochodom na 1000 mieszkańców przy ludności Polski z 2025 r. (36,5 mln); w 2025 r. było to 667, a w 2024 r. 629 przy tej samej ludności. Wynik dla floty całkowitej jest więc górnym oszacowaniem. Założenie to podnosi także flotę EV, ponieważ nowe EV są iloczynem $\widehat{R}_t$ i udziału EV. Przy stałych rejestracjach na poziomie 2025 r. (547 tys.) flota EV w 2040 r. wynosi 2,13 / 2,49 / 2,88 mln (ostrożny / bazowy / przyspieszony) zamiast 3,00 / 3,53 / 4,13 mln, a energia 6,3 / 7,4 / 8,5 TWh zamiast 8,9 / 10,5 / 12,3 TWh; flota całkowita wynosi wtedy 32,6 mln (892 na 1000 mieszkańców). Wyniki: `wyniki/wyniki_modelu/wrazliwosc_floty_ev_na_rejestracje.csv` (skrypt `kontrole_odpornosci_i_wrazliwosci.py`).
 
 ### 8.2 Liczba EV we flocie
 Stan początkowy EV w 2025 r. wynosi 235 300 pojazdów (BEV+PHEV). Dla każdego scenariusza $s$ nowe EV w roku $t$ oblicza się jako:
 $$\widehat{N}^{\text{new}}_{EV,t,s}=\widehat{R}_t\cdot\frac{\widehat{p}_{t,s}}{100}.$$
 Następnie nowe EV są dodawane do stanu poprzedniego roku:
-$$\widehat{N}_{EV,2025,s}=202\,955,\qquad \widehat{N}_{EV,t,s}=\widehat{N}_{EV,t-1,s}+\widehat{N}^{\text{new}}_{EV,t,s}.$$
-Obecna metoda nie odejmuje EV wycofywanych z eksploatacji. Prognoza całkowitej floty jest identyczna dla wszystkich scenariuszy; różnią się udział nowych EV i wynikająca z niego skumulowana liczba EV.
+$$\widehat{N}_{EV,2025,s}=235\,300,\qquad \widehat{N}_{EV,t,s}=\widehat{N}_{EV,t-1,s}+\widehat{N}^{\text{new}}_{EV,t,s}.$$
+Obecna metoda nie odejmuje EV wycofywanych z eksploatacji. Prognoza całkowitej floty jest identyczna dla wszystkich scenariuszy; różnią się udział nowych EV i wynikająca z niego skumulowana liczba EV. Udział we flocie liczono względem floty całkowitej z 8.1.
 
 | Scenariusz | 2030: EV / udział floty | 2035: EV / udział floty | 2040: EV / udział floty |
 |---|---:|---:|---:|
-| Ostrożny | 0,748 mln / 2,81% | 1,679 mln / 5,51% | 2,996 mln / 8,56% |
-| Bazowy | 0,808 mln / 3,03% | 1,913 mln / 6,27% | 3,535 mln / 10,09% |
-| Przyspieszony | 0,870 mln / 3,27% | 2,164 mln / 7,10% | 4,125 mln / 11,78% |
+| Ostrożny | 0,748 mln / 2,72% | 1,679 mln / 5,36% | 2,996 mln / 8,35% |
+| Bazowy | 0,808 mln / 2,94% | 1,913 mln / 6,10% | 3,535 mln / 9,85% |
+| Przyspieszony | 0,870 mln / 3,16% | 2,164 mln / 6,90% | 4,125 mln / 11,50% |
 
 ---
 
@@ -357,7 +359,9 @@ Obecna metoda nie odejmuje EV wycofywanych z eksploatacji. Prognoza całkowitej 
 **Założenia jednostkowe:** roczny przebieg 15 000 km/pojazd, zużycie 18 kWh/100 km, straty ładowania 10%. Roczne zużycie z uwzględnieniem strat wynosi:
 $$e_{EV}=\frac{15\,000}{100}\cdot18\cdot(1+0,10)=2\,970\text{ kWh/rok na pojazd}.$$
 
-Wartość 18 kWh/100 km stosuje się jednolicie do BEV i PHEV, ponieważ liczba EV we flocie jest modelowana łącznie. Jest to uproszczenie: rzeczywiste zużycie energii z sieci przez PHEV zależy od udziału jazdy w trybie elektrycznym i może być niższe.
+Wartość 18 kWh/100 km stosuje się jednolicie do BEV i PHEV, ponieważ liczba EV we flocie jest modelowana łącznie. Jest to uproszczenie: rzeczywiste zużycie energii z sieci przez PHEV zależy od udziału jazdy w trybie elektrycznym i może być niższe. Jeśli udział PHEV będzie malał, średnie zużycie na pojazd wzrośnie i częściowo zniweluje to zawyżenie. Parametrów nie zmieniano ani nie wprowadzano przedziału: przyjęto jedną wartość, a niżej opisana kontrola pokazuje, że jest ona górnym oszacowaniem.
+
+**Kontrola założeń na danych (Eurostat, nrg_bal_c).** Zużycie energii elektrycznej w transporcie drogowym w Polsce (FC_TRA_ROAD_E, E7000; 1 ktoe = 11,63 GWh; dane w `dane_surowe\energia_transport\`) pomniejszono o stały poziom trolejbusów z lat 2000–2010 (ok. 21 GWh) i podzielono przez średnią flotę EV z początku i końca roku (EAFO). Otrzymano 3 165 / 2 809 / 2 978 / 2 486 kWh na pojazd w latach 2022–2025 (średnia 2 860, ważona flotą 2 750, bez odjęcia bazy 3 120). Statystyka obejmuje także dostawcze i autobusy, dlatego 2 970 kWh jest górnym oszacowaniem dla samochodów osobowych. Dla 2025 r. model daje 0,70 TWh (flota na koniec roku), 0,56 TWh (średnia flota) wobec 0,49 TWh w Eurostacie. Źródła parametrów: KOBiZE NID 2025 (przebieg ok. 14 tys. km EV), KPEiK Zał. 3 tab. 2.19 (21–23 kWh/100 km), Weiss i in. 2024 (19 ± 4 certyfikowane, 21 ± 4 rzeczywiste), Sears i in. 2014 oraz Apostolaki-Iosifidou i in. 2017 (straty ładowania). Przeliczenia są w `Walidacja\walidacja_liczb.py`.
 
 **Przechowywanie:** Plik `zalozenia_zuzycia_energii_ev.csv`
 

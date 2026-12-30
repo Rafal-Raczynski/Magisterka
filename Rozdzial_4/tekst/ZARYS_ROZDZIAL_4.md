@@ -50,7 +50,7 @@ Tu jest miejsce na opis źródeł. Dla każdej zmiennej: definicja, jednostka, �
 - **[WKLEJ: opis źródeł cen, uśrednianie roczne, przyjęte zużycia 18 kWh i 7 l]**
 
 ### 4.2.5 Dane do przeliczenia na flotę
-- Flota samochodów osobowych: GUS `TRAN_1733_...csv`, stan 2024 po korekcie CEPiK: 22 951 213; baza 2025: 23 498 373 (po dodaniu oszacowanych rejestracji)
+- Flota samochodów osobowych: GUS (BDL, zmienna 32561; plik `BDL_32561_...csv`, pobrano 30.12.2026), stan 2024 po korekcie CEPiK: 22 951 213; stan 2025: 24 356 010 (dane, baza prognozy floty całkowitej)
 - Baza EV 2025: 235 300 pojazdów
 - **[WKLEJ: opis danych GUS i uzasadnienie korekty CEPiK]**
 
@@ -136,7 +136,7 @@ Tu jest miejsce na opis źródeł. Dla każdej zmiennej: definicja, jednostka, �
 - Punkt odniesienia: PSNM „Polish EV Outlook 2025” (rząd wielkości, nie walidacja — inny zakres pojazdów)
 
 ## 4.6 Przeliczenie udziału EV na liczbę pojazdów
-- Prognoza floty całkowitej: F(t) = F(t−1) + R(t); **Tab. 4.8**: 2025: 23,50 mln; 2030: 26,65 mln; 2035: 30,49 mln; 2040: 35,02 mln (Rys. 4.4 `prognoza_calkowitej_flota_samochodow_2025_2040.png`)
+- Prognoza floty całkowitej: F(t) = F(t−1) + R(t), start: flota GUS 2025 (24,36 mln); **Tab. 4.8**: 2025 (GUS): 24,36 mln; 2030: 27,51 mln; 2035: 31,35 mln; 2040: 35,87 mln (Rys. 4.4 `prognoza_calkowitej_flota_samochodow_2025_2040.png`)
 - Nowe EV: N_new(t) = R(t) · p(t)/100; flota EV: N(t) = N(t−1) + N_new(t), start 235 300 (2025)
 
 **Tab. 4.9 — flota EV:**
@@ -148,7 +148,7 @@ Tu jest miejsce na opis źródeł. Dla każdej zmiennej: definicja, jednostka, �
 | Przyspieszony | 0,870 mln | 2,164 mln | 4,125 mln |
 
 - Ograniczenie: brak wycofań pojazdów (flota całkowita i EV) — wyniki mogą być zawyżone
-- Ograniczenie: liniowy trend rejestracji 2020–2024 → 547 tys. (2025) → 961 tys. (2040); flota całkowita 35,0 mln to ok. 959 aut na 1000 mieszkańców (2024: 629, przy ludności z 2025 r.), więc to **górne oszacowanie**
+- Ograniczenie: liniowy trend rejestracji 2020–2024 → 547 tys. (2025) → 961 tys. (2040); flota całkowita 35,9 mln to ok. 983 aut na 1000 mieszkańców (2025: 667, 2024: 629, przy ludności z 2025 r.), więc to **górne oszacowanie**
 - **Tab. 4.12 — wrażliwość floty EV 2040 na założenie o rejestracjach** (`wrazliwosc_floty_ev_na_rejestracje.csv`):
 
 | Scenariusz | Trend liniowy (model) | Stałe rejestracje 2025 (547 tys.) | Stałe wg EAFO 2025 (598 tys.) |

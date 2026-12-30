@@ -84,8 +84,10 @@ FN_INFO = {
     },
     "Rozdzial_4_5": {10: ("rozp. 2019/631 zm. 2023/851", None)},
     "Rozdzial_4_7": {
-        11: ("przebieg roczny 15 000 km", None), 12: ("zużycie 18 kWh/100 km", None),
-        13: ("straty ładowania 10%", None),
+        11: ("KOBiZE, NID 2025", None),
+        12: ("KPEiK Zał. 3 tab. 2.19; Weiss i in. 2024", None),
+        13: ("Sears i in. 2014; Apostolaki-Iosifidou i in. 2017", None),
+        14: ("Eurostat, nrg_bal_c (energia w transporcie drogowym)", None),
     },
 }
 

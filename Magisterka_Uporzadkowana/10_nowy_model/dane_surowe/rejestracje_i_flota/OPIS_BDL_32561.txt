@@ -1,0 +1,5 @@
+GUS, Bank Danych Lokalnych (BDL), zmienna 32561 'samochody osobowe' [szt.], Polska (poziom 0), stan na koniec roku.
+Pobrane przez API: https://bdl.stat.gov.pl/api/v1/data/by-variable/32561 (30.12.2026).
+Plik uzupelnia eksport TRAN_1733_CTAB_20260913121634.csv (1999-2024) o rok 2025: 24 356 010.
+Wartosci 1999-2024 sa identyczne z wczesniejszym eksportem (sprawdzone).
+Uwaga: spadek w 2024 r. (27 227 691 -> 22 951 213) wynika z czyszczenia rejestru CEPiK, a nie z ubytku aut z drog.

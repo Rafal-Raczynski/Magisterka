@@ -1,6 +1,6 @@
 # Walidacja liczb w rozdziałach 1–4
 
-Wynik: **342 z 343 sprawdzeń zgodnych**, 1 drobna uwaga do zaokrąglenia (pkt 4 poniżej). Szczegóły każdego sprawdzenia: [wyniki_walidacji.csv](wyniki_walidacji.csv). Skrypt do powtórzenia: [walidacja_liczb.py](walidacja_liczb.py) (uruchomienie: `.venv\Scripts\python.exe Walidacja\walidacja_liczb.py Walidacja\wyniki_walidacji.csv`).
+Wynik: **371 z 372 sprawdzeń zgodnych**, 1 drobna uwaga do zaokrąglenia (pkt 4 poniżej). Szczegóły każdego sprawdzenia: [wyniki_walidacji.csv](wyniki_walidacji.csv). Skrypt do powtórzenia: [walidacja_liczb.py](walidacja_liczb.py) (uruchomienie: `.venv\Scripts\python.exe Walidacja\walidacja_liczb.py Walidacja\wyniki_walidacji.csv`).
 
 ## Jak sprawdzano
 
@@ -23,9 +23,10 @@ Wynik: **342 z 343 sprawdzeń zgodnych**, 1 drobna uwaga do zaokrąglenia (pkt 4
 ## Co zgadzało się z danymi
 
 - **Tabele 4.4–4.8:** współczynniki, błędy standardowe, wartości p, R² (0,569 / 0,954 / 0,940), liczebności prób (431 / 154 / 171; 28 / 27 / 30 państw), walidacja (R², MAE, RMSE, obserwacje testowe 54 / 53 / 53 / 58), odporność (Tab. 4.6), test kroczący (5,95 / 8,23 / 9,21%; MAE 2,22, RMSE 2,62, z korektą 3,06), krzywa logistyczna (K = 238,9, r = 0,499, t0 = 2028,2), przyrosty PKB (1 075,00 / 1 460,78 / 1 904,91), prognozy udziału EV 2026–2040.
-- **Tabele 4.9–4.15:** rejestracje 427 / 448 / 419 / 475 / 552 tys., trend 27,6 tys./rok, flota całkowita, flota EV, udziały we flocie, wrażliwość na założenie o rejestracjach, energia (2 970 kWh na pojazd), średnia flota w roku (−5%), podsumowanie 2040.
+- **Tabele 4.9–4.15:** rejestracje 427 / 448 / 419 / 475 / 552 tys., trend 27,6 tys./rok, flota całkowita liczona od stanu GUS za 2025 r. (24 356 010; wzrost o 1,40 mln, 6,1%; 667 i 983 samochody na 1000 mieszkańców w 2025 i 2040 r.), flota EV, udziały we flocie (np. 9,9% w 2040 r. w scenariuszu bazowym), wrażliwość na założenie o rejestracjach (32,6 mln floty całkowitej przy stałych rejestracjach), energia (2 970 kWh na pojazd), średnia flota w roku (−5%), podsumowanie 2040. Plik BDL GUS 1999–2025 zgodny z wcześniejszym eksportem TRAN_1733 dla lat 1999–2024 (różnica 0).
 - **Zdania opisowe rozdziału 4:** iloraz szans 1,04 i 1,4, korelacja PKB z ln(1+L) = 0,61, R² efektów państw 0,81 i R² within 0,68, wartość dopasowana dla Polski 2025 = 10,0%, Holandia 59,1% vs 51,6%, dekompozycja 72% / 28% i ok. 52%, 185 tys. rejestracji = 79% floty, +228 tys. (23% więcej), 959 i 629 samochodów na 1000 mieszkańców, p(K) = 0,351, +16% po aktualizacji EAFO (202 955 → 235 300).
 - **Rozdział 3:** tabela 3.2 zgodna z KPEiK (Zał. 3 tab. 2.25–2.26; energia z Zał. 1 i 2: 57 / 230 / 591 / 1 127 ktoe WAM, 64 / 228 / 505 / 863 ktoe WEM), udziały OZE w transporcie 16,5 / 32,2 / 44,8%, „ponad 720 tys.” w 2030 r., 363 483 i 1 483 666 samochodów, 23 670 → 86 949 punktów, 306 stref, PRE 2016: 1 mln i 4,3 TWh, 24% i 65% (obliczenia).
+- **Rozdział 4.7, kontrola założeń zużycia:** zużycie energii na 1 EV wg Eurostatu (nrg_bal_c) i floty EAFO: 3 165 / 2 809 / 2 978 / 2 486 kWh w 2022–2025 (średnia 2 860, ważona 2 750), poziom trolejbusów ok. 21 GWh, 0,49 TWh w 2025 r. wg Eurostatu vs 0,70 TWh (flota na koniec roku) i 0,56 TWh (średnia flota) z modelu, wzrost floty 2025 o 66%, 3 150–3 450 kWh z wartości KPEiK 21–23 kWh/100 km.
 - **Rozdział 2:** rankingi i udziały z Rys. 2.2 i 2.5, szereg punktów ładowania z Rys. 2.6, seria udziału EV w rejestracjach z Rys. 2.4, flota z Rys. 2.3.
 
 ## Znalezione rozbieżności

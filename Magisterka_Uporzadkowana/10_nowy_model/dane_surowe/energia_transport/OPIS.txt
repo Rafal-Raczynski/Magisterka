@@ -1,0 +1,4 @@
+Eurostat, Complete energy balances (nrg_bal_c). Polska, pozycja FC_TRA_ROAD_E (koncowe zuzycie w transporcie drogowym), nosnik E7000 (energia elektryczna), jednostka KTOE; 1 ktoe = 11,63 GWh.
+Zrodlo: https://ec.europa.eu/eurostat/databrowser/view/nrg_bal_c/default/table
+Pobrane przez API: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?format=JSON&lang=EN&geo=PL&nrg_bal=FC_TRA_ROAD_E&siec=E7000&unit=KTOE
+Wartosc obejmuje takze pojazdy dostawcze, autobusy i trolejbusy.
